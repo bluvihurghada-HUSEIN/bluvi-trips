@@ -22,7 +22,7 @@
           <i class="fa-solid fa-water text-2xl"></i>
         </div>
         <h1 class="font-extrabold text-2xl text-slate-900">Bluvi Hurghada CMS</h1>
-        <p class="text-xs text-slate-500 mt-1">Full Website, Images &amp; Excursions Control Center</p>
+        <p class="text-xs text-slate-500 mt-1">Full Website, Media Uploads &amp; Excursions Control</p>
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1.5">Admin Passcode</label>
@@ -48,7 +48,7 @@
           </div>
           <div>
             <h2 class="font-extrabold text-base tracking-wide">BLUVI HURGHADA</h2>
-            <p class="text-[11px] text-cyan-300">Website CMS v3.0</p>
+            <p class="text-[11px] text-cyan-300">Website CMS v3.2</p>
           </div>
         </div>
 
@@ -57,7 +57,7 @@
             <i class="fa-solid fa-ship w-4 text-center"></i><span>Excursions &amp; Prices</span>
           </button>
           <button type="button" onclick="switchTab('hero', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
-            <i class="fa-solid fa-house w-4 text-center"></i><span>Home, Hero &amp; Categories</span>
+            <i class="fa-solid fa-house w-4 text-center"></i><span>Home, Hero &amp; Video</span>
           </button>
           <button type="button" onclick="switchTab('about', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
             <i class="fa-solid fa-user-tie w-4 text-center"></i><span>About Us &amp; Owner Photo</span>
@@ -81,8 +81,8 @@
       </div>
 
       <div class="pt-6 mt-6 border-t border-white/10 space-y-2.5">
-        <a href="index.html" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>Preview Live Website
+        <a href="index.html" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow">
+          <i class="fa-solid fa-eye"></i>Preview Live Website
         </a>
         <button type="button" onclick="resetDefaults()" class="w-full py-2 px-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-semibold transition">
           <i class="fa-solid fa-rotate-left mr-1"></i>Reset Local Edits
@@ -97,11 +97,14 @@
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4 sticky top-3 z-20">
         <div>
           <h1 id="pageHeaderTitle" class="font-extrabold text-lg sm:text-xl text-slate-900">Excursions &amp; Packages</h1>
-          <p id="globalStatusBanner" class="text-xs text-slate-500 mt-0.5">Save your edits, then click Publish Live to GitHub to update the live website.</p>
+          <p id="globalStatusBanner" class="text-xs text-slate-500 mt-0.5">Upload images/videos or edit text, then click Publish Live to GitHub.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <a href="index.html" target="_blank" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold transition shadow-sm inline-flex items-center">
+            <i class="fa-solid fa-eye mr-1.5"></i>Preview Site
+          </a>
           <button type="button" onclick="saveAllSections()" class="px-4 py-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold transition shadow-sm">
-            <i class="fa-solid fa-floppy-disk mr-1.5"></i>Save All Changes
+            <i class="fa-solid fa-floppy-disk mr-1.5"></i>Save All
           </button>
           <button type="button" id="publishGithubBtn" onclick="publishToGitHub()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md transition">
             <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Publish Live to GitHub
@@ -200,10 +203,14 @@
             </div>
 
             <div class="md:col-span-2">
-              <label class="block text-xs font-bold text-slate-700 mb-1">Trip Image URL</label>
-              <div class="flex gap-2.5 items-center">
-                <input id="tripImage" type="url" required placeholder="https://..." oninput="previewImg('tripImage', 'tripImagePreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-                <img id="tripImagePreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Trip Image (Paste URL or Upload from Device)</label>
+              <div class="flex gap-2 items-center">
+                <input id="tripImage" type="text" required placeholder="https://..." oninput="previewImg('tripImage', 'tripImagePreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <label class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer flex-shrink-0 inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-upload"></i><span>Upload</span>
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToGitHub(this, 'tripImage', 'tripImagePreview')">
+                </label>
+                <img id="tripImagePreview" src="" alt="" class="w-11 h-11 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
               </div>
             </div>
 
@@ -268,11 +275,11 @@
         </section>
       </div>
 
-      <!-- TAB 2: HOME, HERO & CATEGORIES -->
+      <!-- TAB 2: HOME, HERO & VIDEO -->
       <div id="tab-hero" class="tab-panel hidden space-y-6">
         <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-            <h2 class="font-bold text-base text-slate-900">Hero Banner, Image &amp; Main Headlines</h2>
+            <h2 class="font-bold text-base text-slate-900">Hero Banner, Image &amp; Video Background</h2>
             <button type="button" onclick="saveAllSections()" class="px-4 py-1.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold">
               <i class="fa-solid fa-floppy-disk mr-1"></i>Save Home Section
             </button>
@@ -303,22 +310,38 @@
               <textarea id="cfgHeroSubDe" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
             </div>
             <div>
-              <label class="block text-xs font-bold mb-1">Hero Background Type</label>
-              <select id="cfgHeroBgType" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-                <option value="image">Image</option>
-                <option value="video">Video</option>
+              <label class="block text-xs font-bold mb-1">Active Hero Background Mode</label>
+              <select id="cfgHeroBgType" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold text-sky-950">
+                <option value="image">Image Background</option>
+                <option value="video">Video Background</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold mb-1">Hero Background Image URL</label>
+              <label class="block text-xs font-bold mb-1">Hero Image (URL or Upload)</label>
               <div class="flex gap-2 items-center">
-                <input id="cfgHeroBgImage" type="url" oninput="previewImg('cfgHeroBgImage', 'heroBgPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-                <img id="heroBgPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
+                <input id="cfgHeroBgImage" type="text" oninput="previewImg('cfgHeroBgImage', 'heroBgPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <label class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer flex-shrink-0 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-upload"></i><span>Upload</span>
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToGitHub(this, 'cfgHeroBgImage', 'heroBgPreview')">
+                </label>
+                <img id="heroBgPreview" src="" alt="" class="w-11 h-11 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
               </div>
             </div>
-            <div class="md:col-span-2">
-              <label class="block text-xs font-bold mb-1">Hero Background Video URL (optional)</label>
-              <input id="cfgHeroBgVideo" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+
+            <!-- HERO VIDEO WITH UPLOAD & LIVE PREVIEW -->
+            <div class="md:col-span-2 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="block text-xs font-extrabold text-sky-950">Hero Video (Direct .MP4 URL, YouTube Link, or Upload MP4 from Device)</label>
+                <span class="text-[11px] text-slate-500">Tip: Set "Active Hero Background Mode" above to <b>Video Background</b></span>
+              </div>
+              <div class="flex gap-2 items-center">
+                <input id="cfgHeroBgVideo" type="text" placeholder="https://example.com/sea.mp4 or YouTube URL" oninput="previewHeroVideo()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                <label class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer flex-shrink-0 inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-video"></i><span>Upload Video</span>
+                  <input type="file" accept="video/mp4,video/webm,video/*" class="hidden" onchange="uploadMediaToGitHub(this, 'cfgHeroBgVideo', null, true)">
+                </label>
+              </div>
+              <div id="heroVideoPreviewBox" class="hidden rounded-xl overflow-hidden border border-slate-300 bg-black max-h-60 flex items-center justify-center"></div>
             </div>
           </div>
         </section>
@@ -334,7 +357,11 @@
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2">
               <p class="text-xs font-extrabold text-sky-900">1. Private Speedboats</p>
               <div class="flex gap-2 items-center">
-                <input id="cfgCatSpeedImage" type="url" placeholder="Category Image URL" oninput="previewImg('cfgCatSpeedImage', 'prevCatSpeed')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                <input id="cfgCatSpeedImage" type="text" placeholder="Image URL" oninput="previewImg('cfgCatSpeedImage', 'prevCatSpeed')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                <label class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-bold cursor-pointer flex-shrink-0">
+                  <i class="fa-solid fa-upload"></i>
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToGitHub(this, 'cfgCatSpeedImage', 'prevCatSpeed')">
+                </label>
                 <img id="prevCatSpeed" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-white border border-slate-200 flex-shrink-0">
               </div>
               <input id="uiEnCatSpeedTitle" placeholder="Title EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
@@ -345,7 +372,11 @@
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2">
               <p class="text-xs font-extrabold text-sky-900">2. Island Trips</p>
               <div class="flex gap-2 items-center">
-                <input id="cfgCatIslandImage" type="url" placeholder="Category Image URL" oninput="previewImg('cfgCatIslandImage', 'prevCatIsland')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                <input id="cfgCatIslandImage" type="text" placeholder="Image URL" oninput="previewImg('cfgCatIslandImage', 'prevCatIsland')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                <label class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-bold cursor-pointer flex-shrink-0">
+                  <i class="fa-solid fa-upload"></i>
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToGitHub(this, 'cfgCatIslandImage', 'prevCatIsland')">
+                </label>
                 <img id="prevCatIsland" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-white border border-slate-200 flex-shrink-0">
               </div>
               <input id="uiEnCatIslandTitle" placeholder="Title EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
@@ -356,7 +387,11 @@
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2">
               <p class="text-xs font-extrabold text-sky-900">3. Sea &amp; Intro Dive</p>
               <div class="flex gap-2 items-center">
-                <input id="cfgCatSeaImage" type="url" placeholder="Category Image URL" oninput="previewImg('cfgCatSeaImage', 'prevCatSea')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                <input id="cfgCatSeaImage" type="text" placeholder="Image URL" oninput="previewImg('cfgCatSeaImage', 'prevCatSea')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                <label class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-bold cursor-pointer flex-shrink-0">
+                  <i class="fa-solid fa-upload"></i>
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToGitHub(this, 'cfgCatSeaImage', 'prevCatSea')">
+                </label>
                 <img id="prevCatSea" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-white border border-slate-200 flex-shrink-0">
               </div>
               <input id="uiEnCatSeaTitle" placeholder="Title EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
@@ -367,7 +402,11 @@
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2">
               <p class="text-xs font-extrabold text-sky-900">4. Desert &amp; Culture</p>
               <div class="flex gap-2 items-center">
-                <input id="cfgCatSafariImage" type="url" placeholder="Category Image URL" oninput="previewImg('cfgCatSafariImage', 'prevCatSafari')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                <input id="cfgCatSafariImage" type="text" placeholder="Image URL" oninput="previewImg('cfgCatSafariImage', 'prevCatSafari')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                <label class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-bold cursor-pointer flex-shrink-0">
+                  <i class="fa-solid fa-upload"></i>
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToGitHub(this, 'cfgCatSafariImage', 'prevCatSafari')">
+                </label>
                 <img id="prevCatSafari" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-white border border-slate-200 flex-shrink-0">
               </div>
               <input id="uiEnCatSafariTitle" placeholder="Title EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
@@ -383,7 +422,7 @@
       <div id="tab-about" class="tab-panel hidden space-y-6">
         <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-            <h2 class="font-bold text-base text-slate-900">About Us Page, Banner &amp; Owner / Captain Profile</h2>
+            <h2 class="font-bold text-base text-slate-900">About Us Page, Banner &amp; Owner / Captain Photo</h2>
             <button type="button" onclick="saveAllSections()" class="px-4 py-1.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold">
               <i class="fa-solid fa-floppy-disk mr-1"></i>Save About Us
             </button>
@@ -393,17 +432,26 @@
           <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 flex flex-col sm:flex-row items-center gap-4">
             <img id="ownerPhotoPreview" src="" alt="Owner Photo" class="w-24 h-24 rounded-2xl object-cover bg-white border-2 border-sky-300 shadow-sm flex-shrink-0">
             <div class="w-full space-y-2">
-              <label class="block text-xs font-extrabold text-sky-950">Owner / Captain Photo URL (About Us Profile Image)</label>
-              <input id="cfgOwnerImage" type="url" placeholder="https://..." oninput="previewImg('cfgOwnerImage', 'ownerPhotoPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
-              <p class="text-[11px] text-slate-600">Paste any direct image link to update the owner/team photo in the About Us section.</p>
+              <label class="block text-xs font-extrabold text-sky-950">Owner / Captain Photo (Upload from Device or Paste URL)</label>
+              <div class="flex gap-2 items-center">
+                <input id="cfgOwnerImage" type="text" placeholder="https://..." oninput="previewImg('cfgOwnerImage', 'ownerPhotoPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                <label class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer flex-shrink-0 inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-upload"></i><span>Upload Photo</span>
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToGitHub(this, 'cfgOwnerImage', 'ownerPhotoPreview')">
+                </label>
+              </div>
             </div>
           </div>
 
           <!-- About Page Banner Image -->
           <div>
-            <label class="block text-xs font-bold mb-1">About Us Page Banner Image URL</label>
+            <label class="block text-xs font-bold mb-1">About Us Page Banner Image</label>
             <div class="flex gap-2.5 items-center">
-              <input id="cfgAboutBannerImage" type="url" placeholder="https://..." oninput="previewImg('cfgAboutBannerImage', 'aboutBannerPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <input id="cfgAboutBannerImage" type="text" placeholder="https://..." oninput="previewImg('cfgAboutBannerImage', 'aboutBannerPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <label class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer flex-shrink-0 inline-flex items-center gap-1">
+                <i class="fa-solid fa-upload"></i><span>Upload</span>
+                <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToGitHub(this, 'cfgAboutBannerImage', 'aboutBannerPreview')">
+              </label>
               <img id="aboutBannerPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
             </div>
           </div>
@@ -495,9 +543,13 @@
               <input id="secBadgeDe" type="text" placeholder="Exklusives Erlebnis" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
             </div>
             <div class="md:col-span-2">
-              <label class="block text-xs font-bold mb-1">Section Image URL</label>
+              <label class="block text-xs font-bold mb-1">Section Image (URL or Upload from Device)</label>
               <div class="flex gap-2.5 items-center">
-                <input id="secImage" type="url" placeholder="https://..." oninput="previewImg('secImage', 'secImgPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <input id="secImage" type="text" placeholder="https://..." oninput="previewImg('secImage', 'secImgPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <label class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer flex-shrink-0 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-upload"></i><span>Upload</span>
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToGitHub(this, 'secImage', 'secImgPreview')">
+                </label>
                 <img id="secImgPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
               </div>
             </div>
@@ -536,9 +588,13 @@
             </button>
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">Contact Page Banner Image URL</label>
+            <label class="block text-xs font-bold mb-1">Contact Page Banner Image</label>
             <div class="flex gap-2.5 items-center">
-              <input id="cfgContactBannerImage" type="url" placeholder="https://..." oninput="previewImg('cfgContactBannerImage', 'contactBannerPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <input id="cfgContactBannerImage" type="text" placeholder="https://..." oninput="previewImg('cfgContactBannerImage', 'contactBannerPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <label class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer flex-shrink-0 inline-flex items-center gap-1">
+                <i class="fa-solid fa-upload"></i><span>Upload</span>
+                <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToGitHub(this, 'cfgContactBannerImage', 'contactBannerPreview')">
+              </label>
               <img id="contactBannerPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
             </div>
           </div>
@@ -593,9 +649,13 @@
             </button>
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">Policies Page Banner Image URL</label>
+            <label class="block text-xs font-bold mb-1">Policies Page Banner Image</label>
             <div class="flex gap-2.5 items-center">
-              <input id="cfgPolicyBannerImage" type="url" placeholder="https://..." oninput="previewImg('cfgPolicyBannerImage', 'policyBannerPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <input id="cfgPolicyBannerImage" type="text" placeholder="https://..." oninput="previewImg('cfgPolicyBannerImage', 'policyBannerPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <label class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer flex-shrink-0 inline-flex items-center gap-1">
+                <i class="fa-solid fa-upload"></i><span>Upload</span>
+                <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToGitHub(this, 'cfgPolicyBannerImage', 'policyBannerPreview')">
+              </label>
               <img id="policyBannerPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
             </div>
           </div>
@@ -652,9 +712,13 @@
               <input id="cfgTagline" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
             </div>
             <div>
-              <label class="block text-xs font-bold mb-1">Website Logo Image URL</label>
+              <label class="block text-xs font-bold mb-1">Website Logo (URL or Upload)</label>
               <div class="flex gap-2 items-center">
-                <input id="cfgCustomLogoUrl" type="url" placeholder="https://..." oninput="previewImg('cfgCustomLogoUrl', 'logoPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <input id="cfgCustomLogoUrl" type="text" placeholder="https://..." oninput="previewImg('cfgCustomLogoUrl', 'logoPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <label class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer flex-shrink-0 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-upload"></i>
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToGitHub(this, 'cfgCustomLogoUrl', 'logoPreview')">
+                </label>
                 <img id="logoPreview" src="" alt="" class="w-10 h-10 rounded-lg object-contain bg-slate-100 border border-slate-200 flex-shrink-0">
               </div>
             </div>
@@ -675,7 +739,7 @@
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
             <div>
               <h2 class="font-bold text-base text-slate-900">GitHub Repository Sync Settings</h2>
-              <p class="text-xs text-slate-500">Directly commits <code class="bg-slate-100 px-1 rounded">data.js</code> to GitHub and triggers Vercel deployment.</p>
+              <p class="text-xs text-slate-500">Directly commits <code class="bg-slate-100 px-1 rounded">data.js</code> and uploaded media to GitHub.</p>
             </div>
             <button type="button" onclick="saveGhSettings(true)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
               Save GitHub Config
@@ -748,10 +812,96 @@
       { key: "directChannels", label: "Contact Channels Heading" }
     ];
 
+    function normalizeVideoUrl(rawUrl) {
+      const url = (rawUrl || "").trim();
+      if (!url) return "";
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        const id = ytMatch[1];
+        return `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0`;
+      }
+      return url;
+    }
+
+    function previewHeroVideo() {
+      const raw = document.getElementById("cfgHeroBgVideo").value.trim();
+      const box = document.getElementById("heroVideoPreviewBox");
+      if (!raw) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      const normalized = normalizeVideoUrl(raw);
+      box.classList.remove("hidden");
+      if (normalized.includes("youtube.com/embed/")) {
+        box.innerHTML = `<iframe src="${normalized}" class="w-full h-56 border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      } else {
+        box.innerHTML = `<video src="${normalized}" controls autoplay muted loop playsinline class="w-full max-h-56 object-contain"></video>`;
+      }
+    }
+
     function previewImg(inputId, imgId) {
       const inp = document.getElementById(inputId);
       const img = document.getElementById(imgId);
       if (inp && img) img.src = inp.value.trim() || "";
+    }
+
+    async function uploadMediaToGitHub(fileInput, targetInputId, previewImgId, isVideo = false) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (file.size > 20 * 1024 * 1024) {
+        setBanner("File is larger than 20 MB. For large videos, upload to YouTube or Cloudinary and paste the link.", "text-red-600");
+        fileInput.value = "";
+        return;
+      }
+
+      const gh = saveGhSettings(false);
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const uploadPath = `uploads/${Date.now()}_${safeName}`;
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${uploadPath}`;
+
+      setBanner(`Uploading "${file.name}" to GitHub...`, "text-sky-700");
+
+      try {
+        const base64Content = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result).split(",")[1]);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+        const res = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${gh.token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: `Upload media ${safeName} via Bluvi CMS`,
+            content: base64Content,
+            branch: gh.branch
+          })
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.message || `Upload failed (${res.status})`);
+        }
+
+        const rawUrl = `https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/${gh.branch}/${uploadPath}`;
+        document.getElementById(targetInputId).value = rawUrl;
+        if (previewImgId) previewImg(targetInputId, previewImgId);
+        if (isVideo) {
+          document.getElementById("cfgHeroBgType").value = "video";
+          previewHeroVideo();
+        }
+        setBanner(`Uploaded "${file.name}"! Click 'Publish Live to GitHub' to apply it on the live website.`, "text-emerald-700");
+      } catch (err) {
+        setBanner(`Upload error: ${err.message}`, "text-red-600");
+      } finally {
+        fileInput.value = "";
+      }
     }
 
     function switchTab(tabName, btnEl) {
@@ -764,7 +914,7 @@
 
       const titles = {
         trips: "Excursions & Packages Manager",
-        hero: "Home Page, Hero & Category Images",
+        hero: "Home Page, Hero Image & Video Background",
         about: "About Us & Owner / Captain Photo",
         sections: "Add & Manage Custom Website Sections",
         contact: "Contact Info, Banner & Social Media",
@@ -872,7 +1022,6 @@
     }
 
     function fillAllForms() {
-      // Brand & Logo
       document.getElementById("cfgBrandName").value = adminConfig.brandName || "Bluvi";
       document.getElementById("cfgTagline").value = adminConfig.tagline || "";
       document.getElementById("cfgCustomLogoUrl").value = adminConfig.customLogoUrl || "";
@@ -880,7 +1029,6 @@
       document.getElementById("cfgCustomHead").value = adminConfig.customHeadCode || "";
       document.getElementById("cfgCustomBody").value = adminConfig.customBodyCode || "";
 
-      // Hero
       document.getElementById("cfgHeroBadge").value = adminConfig.heroBadge || "";
       document.getElementById("cfgHeroBadgeDe").value = adminConfig.heroBadgeDe || "";
       document.getElementById("cfgHeroTitle").value = adminConfig.heroTitle || "";
@@ -891,8 +1039,8 @@
       document.getElementById("cfgHeroBgImage").value = adminConfig.heroBgImage || "";
       previewImg("cfgHeroBgImage", "heroBgPreview");
       document.getElementById("cfgHeroBgVideo").value = adminConfig.heroBgVideo || "";
+      previewHeroVideo();
 
-      // Categories + Images
       document.getElementById("cfgCatSpeedImage").value = adminConfig.catSpeedImage || "";
       previewImg("cfgCatSpeedImage", "prevCatSpeed");
       document.getElementById("uiEnCatSpeedTitle").value = adminUiText.en.catSpeedTitle || "";
@@ -921,7 +1069,6 @@
       document.getElementById("uiEnCatSafariDesc").value = adminUiText.en.catSafariDesc || "";
       document.getElementById("uiDeCatSafariDesc").value = adminUiText.de.catSafariDesc || "";
 
-      // About Us & Owner Image
       document.getElementById("cfgOwnerImage").value = adminConfig.ownerImage || "";
       previewImg("cfgOwnerImage", "ownerPhotoPreview");
       document.getElementById("cfgAboutBannerImage").value = adminConfig.aboutBannerImage || "";
@@ -939,7 +1086,6 @@
       document.getElementById("cfgAboutStory").value = adminConfig.aboutStory || "";
       document.getElementById("cfgAboutStoryDe").value = adminConfig.aboutStoryDe || "";
 
-      // Contact & Social
       document.getElementById("cfgContactBannerImage").value = adminConfig.contactBannerImage || "";
       previewImg("cfgContactBannerImage", "contactBannerPreview");
       document.getElementById("cfgPhone").value = adminConfig.phone || "";
@@ -952,7 +1098,6 @@
       document.getElementById("cfgTiktok").value = adminConfig.tiktokUrl || "";
       document.getElementById("cfgFacebook").value = adminConfig.facebookUrl || "";
 
-      // Policies
       document.getElementById("cfgPolicyBannerImage").value = adminConfig.policyBannerImage || "";
       previewImg("cfgPolicyBannerImage", "policyBannerPreview");
       document.getElementById("cfgPaymentPolicy").value = adminConfig.paymentPolicy || "";
@@ -960,7 +1105,6 @@
       document.getElementById("cfgRefundPolicy").value = adminConfig.refundPolicy || "";
       document.getElementById("cfgRefundPolicyDe").value = adminConfig.refundPolicyDe || "";
 
-      // Buttons & Labels
       const grid = document.getElementById("uiButtonsGrid");
       grid.innerHTML = EDITABLE_UI_KEYS.map(item => `
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5">
@@ -974,6 +1118,7 @@
     }
 
     function collectAllSections() {
+      const normalizedVid = normalizeVideoUrl(document.getElementById("cfgHeroBgVideo").value);
       adminConfig = {
         ...adminConfig,
         brandName: document.getElementById("cfgBrandName").value.trim(),
@@ -989,7 +1134,7 @@
         heroSubDe: document.getElementById("cfgHeroSubDe").value.trim(),
         heroBgType: document.getElementById("cfgHeroBgType").value,
         heroBgImage: document.getElementById("cfgHeroBgImage").value.trim(),
-        heroBgVideo: document.getElementById("cfgHeroBgVideo").value.trim(),
+        heroBgVideo: normalizedVid,
         catSpeedImage: document.getElementById("cfgCatSpeedImage").value.trim(),
         catIslandImage: document.getElementById("cfgCatIslandImage").value.trim(),
         catSeaImage: document.getElementById("cfgCatSeaImage").value.trim(),
@@ -1062,7 +1207,6 @@
       setBanner("Saved! Now click 'Publish Live to GitHub' to update the live website.", "text-emerald-700");
     }
 
-    // Custom Sections CRUD
     function saveCustomSection(e) {
       e.preventDefault();
       const idx = parseInt(document.getElementById("secEditIndex").value, 10);
@@ -1142,7 +1286,6 @@
       `).join("");
     }
 
-    // Trips CRUD
     function linesToArray(str) {
       return str.split("\n").map(s => s.trim()).filter(Boolean);
     }
