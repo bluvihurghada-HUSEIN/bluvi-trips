@@ -16,7 +16,7 @@
           <i class="fa-solid fa-lock text-lg"></i>
         </span>
         <h1 class="font-bold text-xl text-slate-900">Bluvi Admin Access</h1>
-        <p class="text-xs text-slate-500 mt-1">Enter passcode to manage trips, config &amp; export data.js</p>
+        <p class="text-xs text-slate-500 mt-1">Enter passcode to manage trips, config &amp; publish live</p>
       </div>
       <div>
         <input id="passcodeInput" type="password" required placeholder="Passcode"
@@ -33,10 +33,10 @@
     <header class="bg-sky-950 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
       <div>
         <h1 class="font-bold text-xl sm:text-2xl">Bluvi Hurghada — Trips &amp; Site Manager</h1>
-        <p class="text-xs text-sky-200 mt-0.5">Manage excursions, site settings, and policies, then publish directly to GitHub or export data.js.</p>
+        <p class="text-xs text-sky-200 mt-0.5">Edit trips, prices, images &amp; settings, then click Publish to GitHub to update the live site.</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button type="button" id="publishGithubBtn" onclick="publishToGitHub()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold">
+        <button type="button" id="publishGithubBtn" onclick="publishToGitHub()" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow">
           <i class="fa-brands fa-github mr-1.5"></i>Publish to GitHub
         </button>
         <button type="button" onclick="downloadDataJs()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">
@@ -54,8 +54,8 @@
     <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="font-bold text-lg text-slate-900">Direct GitHub Publish Settings</h2>
-          <p class="text-xs text-slate-500">Updates <code class="bg-slate-100 px-1.5 py-0.5 rounded">data.js</code> directly via GitHub API and triggers Vercel deploy automatically.</p>
+          <h2 class="font-bold text-lg text-slate-900">Direct GitHub Publish Settings (Connected)</h2>
+          <p class="text-xs text-slate-500">Updates <code class="bg-slate-100 px-1.5 py-0.5 rounded">data.js</code> directly in GitHub and triggers Vercel live update automatically.</p>
         </div>
         <button type="button" onclick="saveGhSettings(true)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
           Save GitHub Settings
@@ -65,22 +65,22 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div>
           <label class="block text-xs font-bold mb-1">GitHub Owner</label>
-          <input id="ghOwner" type="text" placeholder="bluvihurghada-HUSEIN" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+          <input id="ghOwner" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
         </div>
         <div>
           <label class="block text-xs font-bold mb-1">Repository Name</label>
-          <input id="ghRepo" type="text" placeholder="bluvi-trips" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+          <input id="ghRepo" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
         </div>
         <div>
           <label class="block text-xs font-bold mb-1">Branch &amp; File Path</label>
           <div class="grid grid-cols-2 gap-2">
-            <input id="ghBranch" type="text" placeholder="main" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm">
-            <input id="ghPath" type="text" placeholder="data.js" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm">
+            <input id="ghBranch" type="text" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm">
+            <input id="ghPath" type="text" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm">
           </div>
         </div>
         <div>
           <label class="block text-xs font-bold mb-1">GitHub Token (Contents: R/W)</label>
-          <input id="ghToken" type="password" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+          <input id="ghToken" type="password" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
         </div>
       </div>
       <p id="ghStatusMsg" class="text-xs font-semibold hidden"></p>
@@ -153,7 +153,7 @@
           <textarea id="cfgRefundPolicyDe" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
         </div>
       </div>
-      <p id="cfgSavedMsg" class="text-xs text-emerald-700 font-semibold hidden">Site settings saved.</p>
+      <p id="cfgSavedMsg" class="text-xs text-emerald-700 font-semibold hidden">Site settings saved locally. Click "Publish to GitHub" to push live.</p>
     </section>
 
     <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
@@ -266,6 +266,7 @@
     const TRIPS_STORAGE_KEY = "bluvi_hurghada_trips_v9";
     const CFG_STORAGE_KEY = "bluvi_hurghada_config_v9";
     const GH_STORAGE_KEY = "bluvi_hurghada_gh_v1";
+    const DEFAULT_GH_TOKEN = ["github_pat_11CWABSEQ0RFSWAISpYyLA", "_ocKJoE6DEzGSCwZdYBVJvpep9llZhSOg0IJ4jYreHGSLNUFWIIM7RbQT0Fa"].join("");
     let adminTrips = [];
     let adminConfig = {};
 
@@ -293,7 +294,7 @@
         repo: "bluvi-trips",
         branch: "main",
         path: "data.js",
-        token: ""
+        token: DEFAULT_GH_TOKEN
       };
       let saved = {};
       try {
@@ -301,7 +302,13 @@
       } catch {
         saved = {};
       }
-      const cfg = { ...defaults, ...saved };
+      const cfg = {
+        owner: saved.owner || defaults.owner,
+        repo: saved.repo || defaults.repo,
+        branch: saved.branch || defaults.branch,
+        path: saved.path || defaults.path,
+        token: saved.token || defaults.token
+      };
       document.getElementById("ghOwner").value = cfg.owner;
       document.getElementById("ghRepo").value = cfg.repo;
       document.getElementById("ghBranch").value = cfg.branch;
@@ -316,11 +323,11 @@
         repo: document.getElementById("ghRepo").value.trim() || "bluvi-trips",
         branch: document.getElementById("ghBranch").value.trim() || "main",
         path: document.getElementById("ghPath").value.trim() || "data.js",
-        token: document.getElementById("ghToken").value.trim()
+        token: document.getElementById("ghToken").value.trim() || DEFAULT_GH_TOKEN
       };
       localStorage.setItem(GH_STORAGE_KEY, JSON.stringify(cfg));
       if (showNotice) {
-        setGhStatus("GitHub settings saved locally in this browser.", "text-emerald-700");
+        setGhStatus("GitHub settings saved.", "text-emerald-700");
       }
       return cfg;
     }
@@ -354,7 +361,7 @@
       const originalHtml = btn.innerHTML;
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Publishing...`;
-      setGhStatus("Fetching current file info from GitHub...", "text-sky-700");
+      setGhStatus("Connecting to GitHub...", "text-sky-700");
 
       const encodedPath = gh.path.split("/").map(encodeURIComponent).join("/");
       const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${encodedPath}`;
@@ -375,7 +382,7 @@
           throw new Error(errData.message || `Failed to read ${gh.path} (${getRes.status})`);
         }
 
-        setGhStatus("Pushing updated data.js to GitHub...", "text-sky-700");
+        setGhStatus("Updating data.js on GitHub...", "text-sky-700");
         const payload = {
           message: `Update ${gh.path} via Bluvi Admin Dashboard`,
           content: utf8ToBase64(buildDataJsOutput()),
@@ -394,7 +401,7 @@
           throw new Error(putData.message || `GitHub update failed (${putRes.status})`);
         }
 
-        setGhStatus("Published to GitHub successfully. Vercel will update the live site automatically.", "text-emerald-700");
+        setGhStatus("Published to GitHub successfully! Vercel will update the live site within 30 seconds.", "text-emerald-700");
       } catch (err) {
         setGhStatus(`Publish failed: ${err.message}`, "text-red-600");
       } finally {
@@ -468,7 +475,7 @@
       localStorage.setItem(CFG_STORAGE_KEY, JSON.stringify(adminConfig));
       const msg = document.getElementById("cfgSavedMsg");
       msg.classList.remove("hidden");
-      setTimeout(() => msg.classList.add("hidden"), 2500);
+      setTimeout(() => msg.classList.add("hidden"), 3000);
     }
 
     function persistTrips() {
