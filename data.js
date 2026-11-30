@@ -14,7 +14,7 @@ const DEFAULT_SITE_CONFIG = {
   "customHeadCode": "",
   "customBodyCode": "",
   "heroBgType": "video",
-  "heroBgImage": "https://drive.google.com/file/d/1RElPivoahP2mpCaL_7QDK8IX0JRAVYgL/view?usp=drive_link",
+  "heroBgImage": "https://drive.google.com/file/d/1RElPivoahP2mpCaL_7QDK8IX0JRAVYgL/view?usp=sharing",
   "heroBgVideo": "",
   "heroTitle": "Private Speedboats & Red Sea Adventures in Hurghada",
   "heroTitleDe": "Private Schnellboote & Rotes-Meer-Erlebnisse in Hurghada",
