@@ -13,8 +13,8 @@ const DEFAULT_SITE_CONFIG = {
   "customLogoUrl": "",
   "customHeadCode": "",
   "customBodyCode": "",
-  "heroBgType": "image",
-  "heroBgImage": "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=1920&q=85",
+  "heroBgType": "video",
+  "heroBgImage": "https://drive.google.com/file/d/1RElPivoahP2mpCaL_7QDK8IX0JRAVYgL/view?usp=drive_link",
   "heroBgVideo": "",
   "heroTitle": "Private Speedboats & Red Sea Adventures in Hurghada",
   "heroTitleDe": "Private Schnellboote & Rotes-Meer-Erlebnisse in Hurghada",
@@ -38,7 +38,14 @@ const DEFAULT_SITE_CONFIG = {
   "paymentPolicyDe": "Buchungen werden direkt per WhatsApp oder E-Mail mit transparenten Preisen vor Abreise abgestimmt.\nHoteltransfers in Hurghada werden vorab passend zu Ihrem Wunschdatum organisiert.",
   "refundPolicy": "Please notify us as early as possible if your plans change or if you need to reschedule your trip date.\nIn case of unsafe sea or weather conditions, trips may be rescheduled or refunded according to agreement.",
   "refundPolicyDe": "Bitte informieren Sie uns frühzeitig, falls sich Ihre Reisepläne ändern oder Sie ein neues Datum wünschen.\nBei ungünstigen See- oder Wetterbedingungen wird nach Alternativen oder Rückerstattung abgestimmt.",
-  "ownerImage": ""
+  "ownerImage": "",
+  "catSpeedImage": "",
+  "catIslandImage": "",
+  "catSeaImage": "",
+  "catSafariImage": "",
+  "aboutBannerImage": "",
+  "contactBannerImage": "",
+  "policyBannerImage": ""
 };
 
 const UI_TEXT = {
@@ -172,6 +179,8 @@ const UI_TEXT = {
   }
 };
 
+const CUSTOM_SECTIONS = [];
+
 const DEFAULT_TRIPS_DATA = [
   {
     "id": "speed-white-island",
@@ -182,7 +191,7 @@ const DEFAULT_TRIPS_DATA = [
     "duration": "3 Hours",
     "durationDe": "3 Hours",
     "location": "Hurghada",
-    "pricePerPerson": 5000,
+    "pricePerPerson": 500,
     "currency": "€",
     "unitLabel": "speedboat (up to 6 guests)",
     "unitLabelDe": "Schnellboot (bis zu 6 Gäste)",
