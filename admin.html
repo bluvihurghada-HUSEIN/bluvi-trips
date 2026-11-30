@@ -3,261 +3,560 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bluvi Hurghada — Admin Panel</title>
+  <title>Bluvi Hurghada — Full Website CMS &amp; Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .nav-btn.active { background: #0284c7; color: #ffffff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35); }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen">
+<body class="bg-slate-100 text-slate-900 min-h-screen antialiased">
 
-  <div id="lockScreen" class="min-h-screen flex items-center justify-center p-4">
-    <form onsubmit="unlockAdmin(event)" class="bg-white w-full max-w-sm rounded-2xl p-6 shadow-md border border-slate-200 space-y-4">
+  <!-- LOCK SCREEN -->
+  <div id="lockScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-sky-950 via-sky-900 to-cyan-900">
+    <form onsubmit="unlockAdmin(event)" class="bg-white w-full max-w-sm rounded-3xl p-7 shadow-2xl space-y-5">
       <div class="text-center">
-        <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-sky-900 text-cyan-300 mb-2">
-          <i class="fa-solid fa-lock text-lg"></i>
-        </span>
-        <h1 class="font-bold text-xl text-slate-900">Bluvi Admin Access</h1>
-        <p class="text-xs text-slate-500 mt-1">Enter passcode to manage trips, config &amp; publish live</p>
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-950 text-cyan-400 mb-3 shadow-md">
+          <i class="fa-solid fa-water text-2xl"></i>
+        </div>
+        <h1 class="font-extrabold text-2xl text-slate-900">Bluvi Hurghada CMS</h1>
+        <p class="text-xs text-slate-500 mt-1">Full Website &amp; Excursions Control Center</p>
       </div>
       <div>
-        <input id="passcodeInput" type="password" required placeholder="Passcode"
-               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-600">
-        <p id="passError" class="text-xs text-red-600 mt-1.5 hidden">Invalid passcode.</p>
+        <label class="block text-xs font-bold text-slate-700 mb-1.5">Admin Passcode</label>
+        <input id="passcodeInput" type="password" required placeholder="••••••••"
+               class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+        <p id="passError" class="text-xs text-red-600 mt-1.5 font-semibold hidden">Invalid passcode. Try again.</p>
       </div>
-      <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white font-semibold text-sm transition-colors">
-        Unlock Dashboard
+      <button type="submit" class="w-full py-3 rounded-xl bg-sky-900 hover:bg-sky-800 text-white font-bold text-sm transition-all shadow-md">
+        <i class="fa-solid fa-unlock-keyhole mr-1.5"></i>Access Control Panel
       </button>
     </form>
   </div>
 
-  <div id="adminApp" class="hidden max-w-6xl mx-auto p-4 sm:p-8 space-y-8">
-    <header class="bg-sky-950 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="font-bold text-xl sm:text-2xl">Bluvi Hurghada — Trips &amp; Site Manager</h1>
-        <p class="text-xs text-sky-200 mt-0.5">Edit trips, prices, images &amp; settings, then click Publish to GitHub to update the live site.</p>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" id="publishGithubBtn" onclick="publishToGitHub()" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow">
-          <i class="fa-brands fa-github mr-1.5"></i>Publish to GitHub
-        </button>
-        <button type="button" onclick="downloadDataJs()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">
-          <i class="fa-solid fa-download mr-1.5"></i>Download data.js
-        </button>
-        <button type="button" onclick="copyDataJs()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">
-          <i class="fa-regular fa-copy mr-1.5"></i>Copy Code
-        </button>
-        <button type="button" onclick="resetDefaults()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">
-          Reset
-        </button>
-      </div>
-    </header>
+  <!-- MAIN ADMIN DASHBOARD -->
+  <div id="adminApp" class="hidden min-h-screen flex flex-col lg:flex-row">
 
-    <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="font-bold text-lg text-slate-900">Direct GitHub Publish Settings (Connected)</h2>
-          <p class="text-xs text-slate-500">Updates <code class="bg-slate-100 px-1.5 py-0.5 rounded">data.js</code> directly in GitHub and triggers Vercel live update automatically.</p>
-        </div>
-        <button type="button" onclick="saveGhSettings(true)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
-          Save GitHub Settings
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div>
-          <label class="block text-xs font-bold mb-1">GitHub Owner</label>
-          <input id="ghOwner" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Repository Name</label>
-          <input id="ghRepo" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Branch &amp; File Path</label>
-          <div class="grid grid-cols-2 gap-2">
-            <input id="ghBranch" type="text" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm">
-            <input id="ghPath" type="text" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm">
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">GitHub Token (Contents: R/W)</label>
-          <input id="ghToken" type="password" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-      </div>
-      <p id="ghStatusMsg" class="text-xs font-semibold hidden"></p>
-    </section>
-
-    <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <h2 class="font-bold text-lg text-slate-900">Site Settings &amp; Policies (EN / DE)</h2>
-        <button type="button" onclick="saveSiteConfig()" class="px-4 py-2 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold">
-          Save Site Settings
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div>
-          <label class="block text-xs font-bold mb-1">WhatsApp Number (digits only)</label>
-          <input id="cfgWhatsapp" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">WhatsApp Display</label>
-          <input id="cfgWhatsappDisplay" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Email Address</label>
-          <input id="cfgEmail" type="email" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-
-        <div class="md:col-span-3">
-          <label class="block text-xs font-bold mb-1">Address</label>
-          <input id="cfgAddress" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold mb-1">Hero Title (EN)</label>
-          <input id="cfgHeroTitle" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Hero Title (DE)</label>
-          <input id="cfgHeroTitleDe" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Hero Image URL</label>
-          <input id="cfgHeroBgImage" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-
-        <div class="md:col-span-2">
-          <label class="block text-xs font-bold mb-1">About Story (EN)</label>
-          <textarea id="cfgAboutStory" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">About Story (DE)</label>
-          <textarea id="cfgAboutStoryDe" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-        </div>
-
-        <div class="md:col-span-2">
-          <label class="block text-xs font-bold mb-1">Payment Policy (EN)</label>
-          <textarea id="cfgPaymentPolicy" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Payment Policy (DE)</label>
-          <textarea id="cfgPaymentPolicyDe" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-        </div>
-
-        <div class="md:col-span-2">
-          <label class="block text-xs font-bold mb-1">Refund Policy (EN)</label>
-          <textarea id="cfgRefundPolicy" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Refund Policy (DE)</label>
-          <textarea id="cfgRefundPolicyDe" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-        </div>
-      </div>
-      <p id="cfgSavedMsg" class="text-xs text-emerald-700 font-semibold hidden">Site settings saved locally. Click "Publish to GitHub" to push live.</p>
-    </section>
-
-    <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-      <h2 id="formTitle" class="font-bold text-lg text-slate-900 mb-4">Add New Excursion</h2>
-      <form onsubmit="saveTrip(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <input type="hidden" id="editIndex" value="-1">
-
-        <div>
-          <label class="block text-xs font-bold mb-1">ID (slug)</label>
-          <input id="tripId" type="text" required placeholder="speed-paradise"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold mb-1">Category</label>
-          <select id="tripCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-            <option value="speedboats">speedboats (Private Speedboats)</option>
-            <option value="islands">islands (Islands)</option>
-            <option value="sea">sea (Sea &amp; Intro Dive)</option>
-            <option value="safari">safari (Desert &amp; Culture)</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs font-bold mb-1">Price</label>
-            <input id="tripPrice" type="number" min="1" step="1" required value="50"
-                   class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+    <!-- SIDEBAR -->
+    <aside class="w-full lg:w-72 bg-sky-950 text-white flex-shrink-0 flex flex-col justify-between p-5 lg:min-h-screen lg:sticky lg:top-0">
+      <div class="space-y-6">
+        <div class="flex items-center gap-3 pb-4 border-b border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+            <i class="fa-solid fa-compass text-lg"></i>
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">Currency</label>
-            <select id="tripCurrency" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-              <option value="€">€</option>
-              <option value="$">$</option>
-              <option value="£">£</option>
-              <option value="EGP">EGP</option>
+            <h2 class="font-extrabold text-base tracking-wide">BLUVI HURGHADA</h2>
+            <p class="text-[11px] text-cyan-300">Website CMS v2.0</p>
+          </div>
+        </div>
+
+        <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-1.5" id="sidebarNav">
+          <button type="button" onclick="switchTab('trips', this)" class="nav-btn active flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
+            <i class="fa-solid fa-ship w-4 text-center"></i><span>Excursions &amp; Prices</span>
+          </button>
+          <button type="button" onclick="switchTab('hero', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
+            <i class="fa-solid fa-house w-4 text-center"></i><span>Home &amp; Hero</span>
+          </button>
+          <button type="button" onclick="switchTab('about', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
+            <i class="fa-solid fa-user-tie w-4 text-center"></i><span>About Us &amp; Team</span>
+          </button>
+          <button type="button" onclick="switchTab('contact', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
+            <i class="fa-solid fa-address-book w-4 text-center"></i><span>Contact &amp; Social</span>
+          </button>
+          <button type="button" onclick="switchTab('policies', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
+            <i class="fa-solid fa-shield-halved w-4 text-center"></i><span>Payment &amp; Refund</span>
+          </button>
+          <button type="button" onclick="switchTab('buttons', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
+            <i class="fa-solid fa-language w-4 text-center"></i><span>Buttons &amp; Labels</span>
+          </button>
+          <button type="button" onclick="switchTab('github', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
+            <i class="fa-brands fa-github w-4 text-center"></i><span>Brand &amp; GitHub Sync</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-6 mt-6 border-t border-white/10 space-y-2.5">
+        <a href="index.html" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>Preview Live Website
+        </a>
+        <button type="button" onclick="resetDefaults()" class="w-full py-2 px-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-semibold transition">
+          <i class="fa-solid fa-rotate-left mr-1"></i>Reset Local Edits
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENT WORKSPACE -->
+    <main class="flex-1 p-4 sm:p-8 max-w-6xl mx-auto w-full space-y-6">
+
+      <!-- TOP ACTION BAR -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4 sticky top-3 z-20">
+        <div>
+          <h1 id="pageHeaderTitle" class="font-extrabold text-lg sm:text-xl text-slate-900">Excursions &amp; Packages</h1>
+          <p id="globalStatusBanner" class="text-xs text-slate-500 mt-0.5">Save changes in any section, then click Publish Live to update the entire website.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="saveAllSections()" class="px-4 py-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold transition">
+            <i class="fa-solid fa-floppy-disk mr-1.5"></i>Save Draft
+          </button>
+          <button type="button" id="publishGithubBtn" onclick="publishToGitHub()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md transition">
+            <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Publish Live to GitHub
+          </button>
+          <button type="button" onclick="downloadDataJs()" title="Download backup data.js" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            <i class="fa-solid fa-download"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: EXCURSIONS & TRIPS -->
+      <div id="tab-trips" class="tab-panel space-y-6">
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 id="formTitle" class="font-bold text-base text-slate-900">Add / Edit Excursion</h2>
+            <button type="button" onclick="clearForm()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              + New Blank Trip
+            </button>
+          </div>
+
+          <form onsubmit="saveTrip(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input type="hidden" id="editIndex" value="-1">
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Trip ID (Slug)</label>
+              <input id="tripId" type="text" required placeholder="speed-white-island" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+              <select id="tripCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="speedboats">speedboats (Private Speedboats)</option>
+                <option value="islands">islands (Island Trips)</option>
+                <option value="sea">sea (Sea &amp; Intro Dive)</option>
+                <option value="safari">safari (Desert &amp; Culture)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Price</label>
+                <input id="tripPrice" type="number" min="1" step="1" required value="50" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Currency</label>
+                <select id="tripCurrency" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                  <option value="€">€ (EUR)</option>
+                  <option value="$">$ (USD)</option>
+                  <option value="£">£ (GBP)</option>
+                  <option value="EGP">EGP</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Title (English)</label>
+              <input id="tripTitle" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Title (German / DE)</label>
+              <input id="tripTitleDe" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Badge Label</label>
+              <input id="tripBadge" type="text" value="Featured Trip" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Duration (EN)</label>
+              <input id="tripDuration" type="text" value="Full Day" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Duration (DE)</label>
+              <input id="tripDurationDe" type="text" value="Ganztägig" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Location</label>
+              <input id="tripLocation" type="text" value="Hurghada" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Max Guests</label>
+                <input id="tripMaxGuests" type="number" min="1" value="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              </div>
+              <div class="flex items-end pb-2">
+                <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+                  <input id="tripIsPrivate" type="checkbox" class="rounded border-slate-300 w-4 h-4 text-sky-600">
+                  <span>Private Boat</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Cover Image URL</label>
+              <div class="flex gap-2">
+                <input id="tripImage" type="url" required oninput="updateTripImgPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <img id="tripImagePreview" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
+              </div>
+            </div>
+
+            <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Short Description (EN)</label>
+                <textarea id="tripShortDesc" rows="2" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Short Description (DE)</label>
+                <textarea id="tripShortDescDe" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+              </div>
+            </div>
+
+            <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Full Description (EN)</label>
+                <textarea id="tripFullDesc" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Full Description (DE)</label>
+                <textarea id="tripFullDescDe" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Highlights (one per line)</label>
+              <textarea id="tripHighlights" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">What's Included (one per line)</label>
+              <textarea id="tripIncluded" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Requirements / Notes (one per line)</label>
+              <textarea id="tripRequirements" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+            </div>
+
+            <div class="md:col-span-3 flex items-center gap-3 pt-2">
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-sm font-bold shadow">
+                <i class="fa-solid fa-check mr-1.5"></i>Save Excursion to List
+              </button>
+              <button type="button" onclick="clearForm()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold">
+                Cancel / Clear
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 class="font-bold text-base text-slate-900">All Active Excursions (<span id="tripCount">0</span>)</h2>
+            <select id="filterTripsAdmin" onchange="renderAdminList()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold">
+              <option value="all">All Categories</option>
+              <option value="speedboats">Speedboats</option>
+              <option value="islands">Islands</option>
+              <option value="sea">Sea &amp; Intro Dive</option>
+              <option value="safari">Desert &amp; Culture</option>
             </select>
           </div>
-        </div>
+          <div id="tripsList" class="divide-y divide-slate-100"></div>
+        </section>
+      </div>
 
-        <div>
-          <label class="block text-xs font-bold mb-1">Title (EN)</label>
-          <input id="tripTitle" type="text" required placeholder="Private Speedboat to Paradise Island"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
+      <!-- TAB 2: HOME & HERO -->
+      <div id="tab-hero" class="tab-panel hidden space-y-6">
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">Hero Banner &amp; Main Headlines</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1">Hero Top Badge (EN)</label>
+              <input id="cfgHeroBadge" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Hero Top Badge (DE)</label>
+              <input id="cfgHeroBadgeDe" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Main Hero Title (EN)</label>
+              <input id="cfgHeroTitle" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Main Hero Title (DE)</label>
+              <input id="cfgHeroTitleDe" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Hero Subtitle (EN)</label>
+              <textarea id="cfgHeroSub" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Hero Subtitle (DE)</label>
+              <textarea id="cfgHeroSubDe" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Hero Background Type</label>
+              <select id="cfgHeroBgType" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="image">Image</option>
+                <option value="video">Video</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Hero Background Image URL</label>
+              <input id="cfgHeroBgImage" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold mb-1">Hero Background Video URL (optional)</label>
+              <input id="cfgHeroBgVideo" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+          </div>
+        </section>
 
-        <div>
-          <label class="block text-xs font-bold mb-1">Title (DE)</label>
-          <input id="tripTitleDe" type="text" placeholder="Privates Schnellboot zur Paradise Island"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">4 Category Cards on Home Page (EN / DE)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-3.5 rounded-xl bg-slate-50 space-y-2">
+              <p class="text-xs font-extrabold text-sky-900">1. Private Speedboats</p>
+              <input id="uiEnCatSpeedTitle" placeholder="Title EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+              <input id="uiDeCatSpeedTitle" placeholder="Title DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+              <textarea id="uiEnCatSpeedDesc" rows="2" placeholder="Description EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
+              <textarea id="uiDeCatSpeedDesc" rows="2" placeholder="Description DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 space-y-2">
+              <p class="text-xs font-extrabold text-sky-900">2. Island Trips</p>
+              <input id="uiEnCatIslandTitle" placeholder="Title EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+              <input id="uiDeCatIslandTitle" placeholder="Title DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+              <textarea id="uiEnCatIslandDesc" rows="2" placeholder="Description EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
+              <textarea id="uiDeCatIslandDesc" rows="2" placeholder="Description DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 space-y-2">
+              <p class="text-xs font-extrabold text-sky-900">3. Sea &amp; Intro Dive</p>
+              <input id="uiEnCatSeaTitle" placeholder="Title EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+              <input id="uiDeCatSeaTitle" placeholder="Title DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+              <textarea id="uiEnCatSeaDesc" rows="2" placeholder="Description EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
+              <textarea id="uiDeCatSeaDesc" rows="2" placeholder="Description DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 space-y-2">
+              <p class="text-xs font-extrabold text-sky-900">4. Desert &amp; Culture</p>
+              <input id="uiEnCatSafariTitle" placeholder="Title EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+              <input id="uiDeCatSafariTitle" placeholder="Title DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+              <textarea id="uiEnCatSafariDesc" rows="2" placeholder="Description EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
+              <textarea id="uiDeCatSafariDesc" rows="2" placeholder="Description DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
 
-        <div>
-          <label class="block text-xs font-bold mb-1">Duration (EN)</label>
-          <input id="tripDuration" type="text" value="Full Day"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
+      <!-- TAB 3: ABOUT US & TEAM -->
+      <div id="tab-about" class="tab-panel hidden space-y-6">
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">About Us Page &amp; Captain / Owner Profile</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1">Owner / Team Name</label>
+              <input id="cfgOwnerName" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Role / Title (EN)</label>
+              <input id="cfgOwnerTitle" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Role / Title (DE)</label>
+              <input id="cfgOwnerTitleDe" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Subtitle</label>
+              <input id="cfgOwnerSubtitle" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Badge (EN)</label>
+              <input id="cfgOwnerBadge" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Badge (DE)</label>
+              <input id="cfgOwnerBadgeDe" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-bold mb-1">Owner / Team Photo URL (optional)</label>
+              <input id="cfgOwnerImage" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">About Section Heading (EN)</label>
+              <input id="cfgOwnerHeading" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold mb-1">About Section Heading (DE)</label>
+              <input id="cfgOwnerHeadingDe" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">Owner / Team Story (EN)</label>
+                <textarea id="cfgOwnerStory" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Owner / Team Story (DE)</label>
+                <textarea id="cfgOwnerStoryDe" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Company Story (EN)</label>
+                <textarea id="cfgAboutStory" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Company Story (DE)</label>
+                <textarea id="cfgAboutStoryDe" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
 
-        <div>
-          <label class="block text-xs font-bold mb-1">Badge</label>
-          <input id="tripBadge" type="text" value="Featured Trip"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
+      <!-- TAB 4: CONTACT & SOCIAL -->
+      <div id="tab-contact" class="tab-panel hidden space-y-6">
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">Direct Contact, Location &amp; Social Media</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1">Phone Display</label>
+              <input id="cfgPhone" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">WhatsApp Number (digits only)</label>
+              <input id="cfgWhatsapp" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">WhatsApp Display</label>
+              <input id="cfgWhatsappDisplay" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Official Email</label>
+              <input id="cfgEmail" type="email" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold mb-1">Hurghada Office Address</label>
+              <input id="cfgAddress" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-bold mb-1">Google Maps Link</label>
+              <input id="cfgMapsUrl" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Instagram URL</label>
+              <input id="cfgInstagram" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">TikTok URL</label>
+              <input id="cfgTiktok" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Facebook URL</label>
+              <input id="cfgFacebook" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+          </div>
+        </section>
+      </div>
 
-        <div>
-          <label class="block text-xs font-bold mb-1">Location</label>
-          <input id="tripLocation" type="text" value="Hurghada"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
+      <!-- TAB 5: POLICIES -->
+      <div id="tab-policies" class="tab-panel hidden space-y-6">
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">Payment &amp; Refund Policies (EN / DE)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1">Payment Policy (EN)</label>
+              <textarea id="cfgPaymentPolicy" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Payment Policy (DE)</label>
+              <textarea id="cfgPaymentPolicyDe" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Refund &amp; Cancellation Policy (EN)</label>
+              <textarea id="cfgRefundPolicy" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Refund &amp; Cancellation Policy (DE)</label>
+              <textarea id="cfgRefundPolicyDe" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
 
-        <div class="flex items-end pb-1">
-          <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-            <input id="tripIsPrivate" type="checkbox" class="rounded border-slate-300">
-            <span>Private Boat Charter (Fixed boat price)</span>
-          </label>
-        </div>
+      <!-- TAB 6: BUTTONS & UI LABELS -->
+      <div id="tab-buttons" class="tab-panel hidden space-y-6">
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">Navigation Menu &amp; Action Buttons (EN / DE)</h2>
+          <div id="uiButtonsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+      </div>
 
-        <div class="md:col-span-3">
-          <label class="block text-xs font-bold mb-1">Image URL</label>
-          <input id="tripImage" type="url" required placeholder="https://images.unsplash.com/..."
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
+      <!-- TAB 7: BRAND & GITHUB SYNC -->
+      <div id="tab-github" class="tab-panel hidden space-y-6">
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">Brand Identity &amp; Custom Scripts</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1">Brand Name</label>
+              <input id="cfgBrandName" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Tagline</label>
+              <input id="cfgTagline" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Custom Logo URL (optional)</label>
+              <input id="cfgCustomLogoUrl" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">Custom Head Code (Analytics / Pixel)</label>
+                <textarea id="cfgCustomHead" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Custom Body Code</label>
+                <textarea id="cfgCustomBody" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <div class="md:col-span-3">
-          <label class="block text-xs font-bold mb-1">Short Description (EN)</label>
-          <textarea id="tripShortDesc" rows="2" required
-                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-        </div>
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <div>
+              <h2 class="font-bold text-base text-slate-900">GitHub Repository Sync Settings</h2>
+              <p class="text-xs text-slate-500">Directly commits <code class="bg-slate-100 px-1 rounded">data.js</code> to GitHub and triggers Vercel deployment.</p>
+            </div>
+            <button type="button" onclick="saveGhSettings(true)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
+              Save GitHub Config
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1">GitHub Owner</label>
+              <input id="ghOwner" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Repository</label>
+              <input id="ghRepo" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-bold mb-1">Branch</label>
+                <input id="ghBranch" type="text" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">File</label>
+                <input id="ghPath" type="text" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Personal Access Token</label>
+              <input id="ghToken" type="password" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+          </div>
+          <p id="ghStatusMsg" class="text-xs font-semibold hidden"></p>
+        </section>
+      </div>
 
-        <div class="md:col-span-3 flex items-center gap-3">
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-sm font-bold">
-            Save Excursion
-          </button>
-          <button type="button" onclick="clearForm()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold">
-            Clear
-          </button>
-        </div>
-      </form>
-    </section>
-
-    <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-      <h2 class="font-bold text-lg text-slate-900 mb-4">Current Excursions (<span id="tripCount">0</span>)</h2>
-      <div id="tripsList" class="divide-y divide-slate-100"></div>
-    </section>
+    </main>
   </div>
 
   <script src="data.js"></script>
@@ -265,21 +564,64 @@
     const ADMIN_PASSCODE = "saqr12345";
     const TRIPS_STORAGE_KEY = "bluvi_hurghada_trips_v9";
     const CFG_STORAGE_KEY = "bluvi_hurghada_config_v9";
+    const UI_STORAGE_KEY = "bluvi_hurghada_ui_v9";
     const GH_STORAGE_KEY = "bluvi_hurghada_gh_v1";
     const DEFAULT_GH_TOKEN = ["github_pat_11CWABSEQ0RFSWAISpYyLA", "_ocKJoE6DEzGSCwZdYBVJvpep9llZhSOg0IJ4jYreHGSLNUFWIIM7RbQT0Fa"].join("");
+
     let adminTrips = [];
     let adminConfig = {};
+    let adminUiText = { en: {}, de: {} };
 
-    function getBaseTrips() {
-      if (typeof DEFAULT_TRIPS_DATA !== "undefined") return JSON.parse(JSON.stringify(DEFAULT_TRIPS_DATA));
-      if (typeof BLUVI_TRIPS !== "undefined") return JSON.parse(JSON.stringify(BLUVI_TRIPS));
-      return [];
+    const EDITABLE_UI_KEYS = [
+      { key: "ratingBadge", label: "Header Rating Badge" },
+      { key: "navHome", label: "Menu: Home" },
+      { key: "navSpeedboats", label: "Menu: Private Speedboats" },
+      { key: "navIslands", label: "Menu: Island Trips" },
+      { key: "navSea", label: "Menu: Sea & Intro Dive" },
+      { key: "navSafari", label: "Menu: Desert & Culture" },
+      { key: "navAbout", label: "Menu: About Us" },
+      { key: "navPolicy", label: "Menu: Payment & Refund Policy" },
+      { key: "navContact", label: "Menu: Contact" },
+      { key: "detailsBookBtn", label: "Button: View & Book" },
+      { key: "confirmSendBtn", label: "Button: Send Booking via WhatsApp" },
+      { key: "openMapBtn", label: "Button: Open Google Maps" },
+      { key: "aboutHeroTitle", label: "About Page Hero Title" },
+      { key: "aboutHeroSub", label: "About Page Hero Subtitle" },
+      { key: "whoWeAre", label: "About Page Section Heading" },
+      { key: "contactHeroTitle", label: "Contact Page Hero Title" },
+      { key: "contactHeroSub", label: "Contact Page Hero Subtitle" },
+      { key: "directChannels", label: "Contact Channels Heading" }
+    ];
+
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      const titles = {
+        trips: "Excursions & Packages Manager",
+        hero: "Home Page & Hero Settings",
+        about: "About Us & Captain / Team Profile",
+        contact: "Contact Info & Social Media",
+        policies: "Payment & Refund Policies",
+        buttons: "Website Buttons & Multilingual Labels",
+        github: "Brand Identity & GitHub Sync"
+      };
+      document.getElementById("pageHeaderTitle").textContent = titles[tabName] || "Bluvi CMS";
+    }
+
+    function setBanner(msg, color = "text-slate-600") {
+      const el = document.getElementById("globalStatusBanner");
+      el.className = `text-xs font-semibold mt-0.5 ${color}`;
+      el.textContent = msg;
     }
 
     function unlockAdmin(e) {
       e.preventDefault();
-      const val = document.getElementById("passcodeInput").value;
-      if (val === ADMIN_PASSCODE) {
+      if (document.getElementById("passcodeInput").value === ADMIN_PASSCODE) {
         document.getElementById("lockScreen").classList.add("hidden");
         document.getElementById("adminApp").classList.remove("hidden");
         loadAll();
@@ -288,26 +630,20 @@
       }
     }
 
+    function getBaseTrips() {
+      if (typeof DEFAULT_TRIPS_DATA !== "undefined") return JSON.parse(JSON.stringify(DEFAULT_TRIPS_DATA));
+      return [];
+    }
+
     function loadGhSettings() {
-      const defaults = {
-        owner: "bluvihurghada-HUSEIN",
-        repo: "bluvi-trips",
-        branch: "main",
-        path: "data.js",
-        token: DEFAULT_GH_TOKEN
-      };
       let saved = {};
-      try {
-        saved = JSON.parse(localStorage.getItem(GH_STORAGE_KEY) || "{}");
-      } catch {
-        saved = {};
-      }
+      try { saved = JSON.parse(localStorage.getItem(GH_STORAGE_KEY) || "{}"); } catch {}
       const cfg = {
-        owner: saved.owner || defaults.owner,
-        repo: saved.repo || defaults.repo,
-        branch: saved.branch || defaults.branch,
-        path: saved.path || defaults.path,
-        token: saved.token || defaults.token
+        owner: saved.owner || "bluvihurghada-HUSEIN",
+        repo: saved.repo || "bluvi-trips",
+        branch: saved.branch || "main",
+        path: saved.path || "data.js",
+        token: saved.token || DEFAULT_GH_TOKEN
       };
       document.getElementById("ghOwner").value = cfg.owner;
       document.getElementById("ghRepo").value = cfg.repo;
@@ -327,203 +663,252 @@
       };
       localStorage.setItem(GH_STORAGE_KEY, JSON.stringify(cfg));
       if (showNotice) {
-        setGhStatus("GitHub settings saved.", "text-emerald-700");
+        const el = document.getElementById("ghStatusMsg");
+        el.className = "text-xs font-semibold text-emerald-700";
+        el.textContent = "GitHub sync settings saved.";
+        el.classList.remove("hidden");
       }
       return cfg;
     }
 
-    function setGhStatus(message, colorClass = "text-slate-700") {
-      const el = document.getElementById("ghStatusMsg");
-      if (!el) return;
-      el.className = `text-xs font-semibold ${colorClass}`;
-      el.textContent = message;
-      el.classList.remove("hidden");
-    }
-
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let binary = "";
-      for (let i = 0; i < bytes.length; i++) {
-        binary += String.fromCharCode(bytes[i]);
-      }
-      return btoa(binary);
-    }
-
-    async function publishToGitHub() {
-      const gh = saveGhSettings(false);
-      if (!gh.token) {
-        setGhStatus("Please enter your GitHub Personal Access Token first.", "text-red-600");
-        document.getElementById("ghToken").focus();
-        return;
-      }
-
-      const btn = document.getElementById("publishGithubBtn");
-      const originalHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Publishing...`;
-      setGhStatus("Connecting to GitHub...", "text-sky-700");
-
-      const encodedPath = gh.path.split("/").map(encodeURIComponent).join("/");
-      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${encodedPath}`;
-      const headers = {
-        "Authorization": `Bearer ${gh.token}`,
-        "Accept": "application/vnd.github+json",
-        "Content-Type": "application/json"
-      };
-
-      try {
-        let sha = undefined;
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch)}`, { headers });
-        if (getRes.ok) {
-          const fileInfo = await getRes.json();
-          sha = fileInfo.sha;
-        } else if (getRes.status !== 404) {
-          const errData = await getRes.json().catch(() => ({}));
-          throw new Error(errData.message || `Failed to read ${gh.path} (${getRes.status})`);
-        }
-
-        setGhStatus("Updating data.js on GitHub...", "text-sky-700");
-        const payload = {
-          message: `Update ${gh.path} via Bluvi Admin Dashboard`,
-          content: utf8ToBase64(buildDataJsOutput()),
-          branch: gh.branch
-        };
-        if (sha) payload.sha = sha;
-
-        const putRes = await fetch(apiUrl, {
-          method: "PUT",
-          headers,
-          body: JSON.stringify(payload)
-        });
-
-        const putData = await putRes.json().catch(() => ({}));
-        if (!putRes.ok) {
-          throw new Error(putData.message || `GitHub update failed (${putRes.status})`);
-        }
-
-        setGhStatus("Published to GitHub successfully! Vercel will update the live site within 30 seconds.", "text-emerald-700");
-      } catch (err) {
-        setGhStatus(`Publish failed: ${err.message}`, "text-red-600");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalHtml;
-      }
-    }
-
     function loadAll() {
       loadGhSettings();
-
-      const baseCfg = typeof DEFAULT_SITE_CONFIG !== "undefined" ? DEFAULT_SITE_CONFIG : {};
-      const savedCfg = localStorage.getItem(CFG_STORAGE_KEY);
-      if (savedCfg) {
-        try {
-          adminConfig = { ...baseCfg, ...JSON.parse(savedCfg) };
-        } catch {
-          adminConfig = { ...baseCfg };
-        }
-      } else {
-        adminConfig = { ...baseCfg };
+      const baseCfg = typeof DEFAULT_SITE_CONFIG !== "undefined" ? JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG)) : {};
+      try {
+        const savedCfg = JSON.parse(localStorage.getItem(CFG_STORAGE_KEY) || "null");
+        adminConfig = savedCfg ? { ...baseCfg, ...savedCfg } : baseCfg;
+      } catch {
+        adminConfig = baseCfg;
       }
-      fillConfigForm();
 
-      const savedTrips = localStorage.getItem(TRIPS_STORAGE_KEY);
-      if (savedTrips) {
-        try {
-          adminTrips = JSON.parse(savedTrips);
-        } catch {
-          adminTrips = getBaseTrips();
-        }
-      } else {
+      const baseUi = typeof UI_TEXT !== "undefined" ? JSON.parse(JSON.stringify(UI_TEXT)) : { en: {}, de: {} };
+      try {
+        const savedUi = JSON.parse(localStorage.getItem(UI_STORAGE_KEY) || "null");
+        adminUiText = savedUi ? { en: { ...baseUi.en, ...savedUi.en }, de: { ...baseUi.de, ...savedUi.de } } : baseUi;
+      } catch {
+        adminUiText = baseUi;
+      }
+
+      try {
+        const savedTrips = JSON.parse(localStorage.getItem(TRIPS_STORAGE_KEY) || "null");
+        adminTrips = Array.isArray(savedTrips) ? savedTrips : getBaseTrips();
+      } catch {
         adminTrips = getBaseTrips();
       }
+
+      fillAllForms();
       renderAdminList();
     }
 
-    function fillConfigForm() {
+    function fillAllForms() {
+      // Brand & Hero
+      document.getElementById("cfgBrandName").value = adminConfig.brandName || "Bluvi";
+      document.getElementById("cfgTagline").value = adminConfig.tagline || "";
+      document.getElementById("cfgCustomLogoUrl").value = adminConfig.customLogoUrl || "";
+      document.getElementById("cfgCustomHead").value = adminConfig.customHeadCode || "";
+      document.getElementById("cfgCustomBody").value = adminConfig.customBodyCode || "";
+
+      document.getElementById("cfgHeroBadge").value = adminConfig.heroBadge || "";
+      document.getElementById("cfgHeroBadgeDe").value = adminConfig.heroBadgeDe || "";
+      document.getElementById("cfgHeroTitle").value = adminConfig.heroTitle || "";
+      document.getElementById("cfgHeroTitleDe").value = adminConfig.heroTitleDe || "";
+      document.getElementById("cfgHeroSub").value = adminConfig.heroSub || "";
+      document.getElementById("cfgHeroSubDe").value = adminConfig.heroSubDe || "";
+      document.getElementById("cfgHeroBgType").value = adminConfig.heroBgType || "image";
+      document.getElementById("cfgHeroBgImage").value = adminConfig.heroBgImage || "";
+      document.getElementById("cfgHeroBgVideo").value = adminConfig.heroBgVideo || "";
+
+      // Categories
+      document.getElementById("uiEnCatSpeedTitle").value = adminUiText.en.catSpeedTitle || "";
+      document.getElementById("uiDeCatSpeedTitle").value = adminUiText.de.catSpeedTitle || "";
+      document.getElementById("uiEnCatSpeedDesc").value = adminUiText.en.catSpeedDesc || "";
+      document.getElementById("uiDeCatSpeedDesc").value = adminUiText.de.catSpeedDesc || "";
+
+      document.getElementById("uiEnCatIslandTitle").value = adminUiText.en.catIslandTitle || "";
+      document.getElementById("uiDeCatIslandTitle").value = adminUiText.de.catIslandTitle || "";
+      document.getElementById("uiEnCatIslandDesc").value = adminUiText.en.catIslandDesc || "";
+      document.getElementById("uiDeCatIslandDesc").value = adminUiText.de.catIslandDesc || "";
+
+      document.getElementById("uiEnCatSeaTitle").value = adminUiText.en.catSeaTitle || "";
+      document.getElementById("uiDeCatSeaTitle").value = adminUiText.de.catSeaTitle || "";
+      document.getElementById("uiEnCatSeaDesc").value = adminUiText.en.catSeaDesc || "";
+      document.getElementById("uiDeCatSeaDesc").value = adminUiText.de.catSeaDesc || "";
+
+      document.getElementById("uiEnCatSafariTitle").value = adminUiText.en.catSafariTitle || "";
+      document.getElementById("uiDeCatSafariTitle").value = adminUiText.de.catSafariTitle || "";
+      document.getElementById("uiEnCatSafariDesc").value = adminUiText.en.catSafariDesc || "";
+      document.getElementById("uiDeCatSafariDesc").value = adminUiText.de.catSafariDesc || "";
+
+      // About Us
+      document.getElementById("cfgOwnerName").value = adminConfig.ownerName || "";
+      document.getElementById("cfgOwnerTitle").value = adminConfig.ownerTitle || "";
+      document.getElementById("cfgOwnerTitleDe").value = adminConfig.ownerTitleDe || "";
+      document.getElementById("cfgOwnerSubtitle").value = adminConfig.ownerSubtitle || "";
+      document.getElementById("cfgOwnerBadge").value = adminConfig.ownerBadge || "";
+      document.getElementById("cfgOwnerBadgeDe").value = adminConfig.ownerBadgeDe || "";
+      document.getElementById("cfgOwnerImage").value = adminConfig.ownerImage || "";
+      document.getElementById("cfgOwnerHeading").value = adminConfig.ownerHeading || "";
+      document.getElementById("cfgOwnerHeadingDe").value = adminConfig.ownerHeadingDe || "";
+      document.getElementById("cfgOwnerStory").value = adminConfig.ownerStory || "";
+      document.getElementById("cfgOwnerStoryDe").value = adminConfig.ownerStoryDe || "";
+      document.getElementById("cfgAboutStory").value = adminConfig.aboutStory || "";
+      document.getElementById("cfgAboutStoryDe").value = adminConfig.aboutStoryDe || "";
+
+      // Contact & Social
+      document.getElementById("cfgPhone").value = adminConfig.phone || "";
       document.getElementById("cfgWhatsapp").value = adminConfig.whatsappNumber || "";
       document.getElementById("cfgWhatsappDisplay").value = adminConfig.whatsappDisplay || "";
       document.getElementById("cfgEmail").value = adminConfig.email || "";
       document.getElementById("cfgAddress").value = adminConfig.address || "";
-      document.getElementById("cfgHeroTitle").value = adminConfig.heroTitle || "";
-      document.getElementById("cfgHeroTitleDe").value = adminConfig.heroTitleDe || "";
-      document.getElementById("cfgHeroBgImage").value = adminConfig.heroBgImage || "";
-      document.getElementById("cfgAboutStory").value = adminConfig.aboutStory || "";
-      document.getElementById("cfgAboutStoryDe").value = adminConfig.aboutStoryDe || "";
+      document.getElementById("cfgMapsUrl").value = adminConfig.googleMapsUrl || "";
+      document.getElementById("cfgInstagram").value = adminConfig.instagramUrl || "";
+      document.getElementById("cfgTiktok").value = adminConfig.tiktokUrl || "";
+      document.getElementById("cfgFacebook").value = adminConfig.facebookUrl || "";
+
+      // Policies
       document.getElementById("cfgPaymentPolicy").value = adminConfig.paymentPolicy || "";
       document.getElementById("cfgPaymentPolicyDe").value = adminConfig.paymentPolicyDe || "";
       document.getElementById("cfgRefundPolicy").value = adminConfig.refundPolicy || "";
       document.getElementById("cfgRefundPolicyDe").value = adminConfig.refundPolicyDe || "";
+
+      // Buttons & Labels
+      const grid = document.getElementById("uiButtonsGrid");
+      grid.innerHTML = EDITABLE_UI_KEYS.map(item => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5">
+          <label class="block text-[11px] font-extrabold text-slate-700">${item.label}</label>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="ui_en_${item.key}" type="text" value="${(adminUiText.en[item.key] || "").replace(/"/g, '&quot;')}" placeholder="EN" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+            <input id="ui_de_${item.key}" type="text" value="${(adminUiText.de[item.key] || "").replace(/"/g, '&quot;')}" placeholder="DE" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+          </div>
+        </div>
+      `).join("");
     }
 
-    function saveSiteConfig() {
+    function collectAllSections() {
       adminConfig = {
         ...adminConfig,
+        brandName: document.getElementById("cfgBrandName").value.trim(),
+        tagline: document.getElementById("cfgTagline").value.trim(),
+        customLogoUrl: document.getElementById("cfgCustomLogoUrl").value.trim(),
+        customHeadCode: document.getElementById("cfgCustomHead").value,
+        customBodyCode: document.getElementById("cfgCustomBody").value,
+        heroBadge: document.getElementById("cfgHeroBadge").value.trim(),
+        heroBadgeDe: document.getElementById("cfgHeroBadgeDe").value.trim(),
+        heroTitle: document.getElementById("cfgHeroTitle").value.trim(),
+        heroTitleDe: document.getElementById("cfgHeroTitleDe").value.trim(),
+        heroSub: document.getElementById("cfgHeroSub").value.trim(),
+        heroSubDe: document.getElementById("cfgHeroSubDe").value.trim(),
+        heroBgType: document.getElementById("cfgHeroBgType").value,
+        heroBgImage: document.getElementById("cfgHeroBgImage").value.trim(),
+        heroBgVideo: document.getElementById("cfgHeroBgVideo").value.trim(),
+        ownerName: document.getElementById("cfgOwnerName").value.trim(),
+        ownerTitle: document.getElementById("cfgOwnerTitle").value.trim(),
+        ownerTitleDe: document.getElementById("cfgOwnerTitleDe").value.trim(),
+        ownerSubtitle: document.getElementById("cfgOwnerSubtitle").value.trim(),
+        ownerBadge: document.getElementById("cfgOwnerBadge").value.trim(),
+        ownerBadgeDe: document.getElementById("cfgOwnerBadgeDe").value.trim(),
+        ownerImage: document.getElementById("cfgOwnerImage").value.trim(),
+        ownerHeading: document.getElementById("cfgOwnerHeading").value.trim(),
+        ownerHeadingDe: document.getElementById("cfgOwnerHeadingDe").value.trim(),
+        ownerStory: document.getElementById("cfgOwnerStory").value.trim(),
+        ownerStoryDe: document.getElementById("cfgOwnerStoryDe").value.trim(),
+        aboutStory: document.getElementById("cfgAboutStory").value.trim(),
+        aboutStoryDe: document.getElementById("cfgAboutStoryDe").value.trim(),
+        phone: document.getElementById("cfgPhone").value.trim(),
         whatsappNumber: document.getElementById("cfgWhatsapp").value.trim(),
         whatsappDisplay: document.getElementById("cfgWhatsappDisplay").value.trim(),
         email: document.getElementById("cfgEmail").value.trim(),
         address: document.getElementById("cfgAddress").value.trim(),
-        heroTitle: document.getElementById("cfgHeroTitle").value.trim(),
-        heroTitleDe: document.getElementById("cfgHeroTitleDe").value.trim(),
-        heroBgImage: document.getElementById("cfgHeroBgImage").value.trim(),
-        aboutStory: document.getElementById("cfgAboutStory").value.trim(),
-        aboutStoryDe: document.getElementById("cfgAboutStoryDe").value.trim(),
+        googleMapsUrl: document.getElementById("cfgMapsUrl").value.trim(),
+        instagramUrl: document.getElementById("cfgInstagram").value.trim(),
+        tiktokUrl: document.getElementById("cfgTiktok").value.trim(),
+        facebookUrl: document.getElementById("cfgFacebook").value.trim(),
         paymentPolicy: document.getElementById("cfgPaymentPolicy").value.trim(),
         paymentPolicyDe: document.getElementById("cfgPaymentPolicyDe").value.trim(),
         refundPolicy: document.getElementById("cfgRefundPolicy").value.trim(),
         refundPolicyDe: document.getElementById("cfgRefundPolicyDe").value.trim()
       };
-      localStorage.setItem(CFG_STORAGE_KEY, JSON.stringify(adminConfig));
-      const msg = document.getElementById("cfgSavedMsg");
-      msg.classList.remove("hidden");
-      setTimeout(() => msg.classList.add("hidden"), 3000);
+
+      adminUiText.en.catSpeedTitle = document.getElementById("uiEnCatSpeedTitle").value.trim();
+      adminUiText.de.catSpeedTitle = document.getElementById("uiDeCatSpeedTitle").value.trim();
+      adminUiText.en.catSpeedDesc = document.getElementById("uiEnCatSpeedDesc").value.trim();
+      adminUiText.de.catSpeedDesc = document.getElementById("uiDeCatSpeedDesc").value.trim();
+
+      adminUiText.en.catIslandTitle = document.getElementById("uiEnCatIslandTitle").value.trim();
+      adminUiText.de.catIslandTitle = document.getElementById("uiDeCatIslandTitle").value.trim();
+      adminUiText.en.catIslandDesc = document.getElementById("uiEnCatIslandDesc").value.trim();
+      adminUiText.de.catIslandDesc = document.getElementById("uiDeCatIslandDesc").value.trim();
+
+      adminUiText.en.catSeaTitle = document.getElementById("uiEnCatSeaTitle").value.trim();
+      adminUiText.de.catSeaTitle = document.getElementById("uiDeCatSeaTitle").value.trim();
+      adminUiText.en.catSeaDesc = document.getElementById("uiEnCatSeaDesc").value.trim();
+      adminUiText.de.catSeaDesc = document.getElementById("uiDeCatSeaDesc").value.trim();
+
+      adminUiText.en.catSafariTitle = document.getElementById("uiEnCatSafariTitle").value.trim();
+      adminUiText.de.catSafariTitle = document.getElementById("uiDeCatSafariTitle").value.trim();
+      adminUiText.en.catSafariDesc = document.getElementById("uiEnCatSafariDesc").value.trim();
+      adminUiText.de.catSafariDesc = document.getElementById("uiDeCatSafariDesc").value.trim();
+
+      EDITABLE_UI_KEYS.forEach(item => {
+        const enEl = document.getElementById(`ui_en_${item.key}`);
+        const deEl = document.getElementById(`ui_de_${item.key}`);
+        if (enEl) adminUiText.en[item.key] = enEl.value.trim();
+        if (deEl) adminUiText.de[item.key] = deEl.value.trim();
+      });
     }
 
-    function persistTrips() {
+    function saveAllSections() {
+      collectAllSections();
+      localStorage.setItem(CFG_STORAGE_KEY, JSON.stringify(adminConfig));
+      localStorage.setItem(UI_STORAGE_KEY, JSON.stringify(adminUiText));
       localStorage.setItem(TRIPS_STORAGE_KEY, JSON.stringify(adminTrips));
-      renderAdminList();
+      setBanner("All sections saved locally. Click 'Publish Live to GitHub' to update the live website.", "text-emerald-700");
+    }
+
+    function updateTripImgPreview() {
+      const url = document.getElementById("tripImage").value.trim();
+      document.getElementById("tripImagePreview").src = url || "";
+    }
+
+    function linesToArray(str) {
+      return str.split("\n").map(s => s.trim()).filter(Boolean);
     }
 
     function saveTrip(e) {
       e.preventDefault();
       const idx = parseInt(document.getElementById("editIndex").value, 10);
-      const cat = document.getElementById("tripCategory").value;
+      const isPrivateBoat = document.getElementById("tripIsPrivate").checked;
+      const maxGuests = Number(document.getElementById("tripMaxGuests").value) || (isPrivateBoat ? 6 : 30);
       const title = document.getElementById("tripTitle").value.trim();
       const titleDe = document.getElementById("tripTitleDe").value.trim() || title;
       const shortDesc = document.getElementById("tripShortDesc").value.trim();
-      const isPrivateBoat = document.getElementById("tripIsPrivate").checked;
-      const priceVal = Number(document.getElementById("tripPrice").value) || 0;
+      const shortDescDe = document.getElementById("tripShortDescDe").value.trim() || shortDesc;
+      const fullDesc = document.getElementById("tripFullDesc").value.trim() || shortDesc;
+      const fullDescDe = document.getElementById("tripFullDescDe").value.trim() || shortDescDe;
 
       const item = {
         id: document.getElementById("tripId").value.trim(),
-        category: cat,
+        category: document.getElementById("tripCategory").value,
         badge: document.getElementById("tripBadge").value.trim() || "Bluvi Trip",
-        location: document.getElementById("tripLocation").value.trim() || "Hurghada",
         title,
         titleDe,
         duration: document.getElementById("tripDuration").value.trim() || "Full Day",
-        durationDe: document.getElementById("tripDuration").value.trim() || "Ganztägig",
-        pricePerPerson: priceVal,
+        durationDe: document.getElementById("tripDurationDe").value.trim() || "Ganztägig",
+        location: document.getElementById("tripLocation").value.trim() || "Hurghada",
+        pricePerPerson: Number(document.getElementById("tripPrice").value) || 0,
         currency: document.getElementById("tripCurrency").value,
-        unitLabel: isPrivateBoat ? "speedboat (up to 6 guests)" : "person",
-        unitLabelDe: isPrivateBoat ? "Schnellboot (bis zu 6 Gäste)" : "Person",
+        unitLabel: isPrivateBoat ? `speedboat (up to ${maxGuests} guests)` : "person",
+        unitLabelDe: isPrivateBoat ? `Schnellboot (bis zu ${maxGuests} Gäste)` : "Person",
         isPrivateBoat,
-        maxGuests: isPrivateBoat ? 6 : 30,
+        maxGuests,
         image: document.getElementById("tripImage").value.trim(),
         shortDesc,
-        shortDescDe: shortDesc,
-        fullDesc: shortDesc,
-        fullDescDe: shortDesc,
-        highlights: [
-          "Private hotel pickup & drop-off in Hurghada",
-          "Experienced local crew & full safety support"
-        ],
-        included: [
-          "Hurghada Hotel Transfers",
-          "Professional Crew & Equipment"
-        ],
-        requirements: [
-          "Free cancellation up to 24 hours before departure"
-        ]
+        shortDescDe,
+        fullDesc,
+        fullDescDe,
+        highlights: linesToArray(document.getElementById("tripHighlights").value),
+        included: linesToArray(document.getElementById("tripIncluded").value),
+        requirements: linesToArray(document.getElementById("tripRequirements").value)
       };
 
       if (idx >= 0 && idx < adminTrips.length) {
@@ -532,63 +917,98 @@
         adminTrips.unshift(item);
       }
 
-      persistTrips();
+      localStorage.setItem(TRIPS_STORAGE_KEY, JSON.stringify(adminTrips));
+      renderAdminList();
       clearForm();
+      setBanner(`Saved excursion "${title}". Click 'Publish Live to GitHub' when ready.`, "text-emerald-700");
     }
 
     function editTrip(index) {
       const t = adminTrips[index];
       if (!t) return;
       document.getElementById("editIndex").value = index;
-      document.getElementById("formTitle").textContent = `Edit Excursion: ${t.title}`;
-      document.getElementById("tripId").value = t.id;
-      document.getElementById("tripCategory").value = t.category;
+      document.getElementById("formTitle").textContent = `Editing: ${t.title}`;
+      document.getElementById("tripId").value = t.id || "";
+      document.getElementById("tripCategory").value = t.category || "speedboats";
       document.getElementById("tripPrice").value = t.pricePerPerson ?? t.price ?? 50;
       document.getElementById("tripCurrency").value = t.currency || "€";
-      document.getElementById("tripTitle").value = t.title;
+      document.getElementById("tripTitle").value = t.title || "";
       document.getElementById("tripTitleDe").value = t.titleDe || "";
-      document.getElementById("tripDuration").value = t.duration || "Full Day";
-      document.getElementById("tripBadge").value = t.badge || "Bluvi Trip";
+      document.getElementById("tripBadge").value = t.badge || "";
+      document.getElementById("tripDuration").value = t.duration || "";
+      document.getElementById("tripDurationDe").value = t.durationDe || "";
       document.getElementById("tripLocation").value = t.location || "Hurghada";
+      document.getElementById("tripMaxGuests").value = t.maxGuests || 6;
       document.getElementById("tripIsPrivate").checked = Boolean(t.isPrivateBoat);
-      document.getElementById("tripImage").value = t.image;
-      document.getElementById("tripShortDesc").value = t.shortDesc;
+      document.getElementById("tripImage").value = t.image || "";
+      updateTripImgPreview();
+      document.getElementById("tripShortDesc").value = t.shortDesc || "";
+      document.getElementById("tripShortDescDe").value = t.shortDescDe || "";
+      document.getElementById("tripFullDesc").value = t.fullDesc || "";
+      document.getElementById("tripFullDescDe").value = t.fullDescDe || "";
+      document.getElementById("tripHighlights").value = (t.highlights || []).join("\n");
+      document.getElementById("tripIncluded").value = (t.included || []).join("\n");
+      document.getElementById("tripRequirements").value = (t.requirements || []).join("\n");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function deleteTrip(index) {
+      if (!confirm("Delete this excursion?")) return;
       adminTrips.splice(index, 1);
-      persistTrips();
+      localStorage.setItem(TRIPS_STORAGE_KEY, JSON.stringify(adminTrips));
+      renderAdminList();
+      setBanner("Excursion removed from list. Click 'Publish Live to GitHub' to update live site.", "text-amber-700");
     }
 
     function clearForm() {
       document.getElementById("editIndex").value = "-1";
       document.getElementById("formTitle").textContent = "Add New Excursion";
-      document.getElementById("tripId").value = "";
-      document.getElementById("tripTitle").value = "";
-      document.getElementById("tripTitleDe").value = "";
+      ["tripId", "tripTitle", "tripTitleDe", "tripImage", "tripShortDesc", "tripShortDescDe", "tripFullDesc", "tripFullDescDe", "tripHighlights", "tripIncluded", "tripRequirements"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
       document.getElementById("tripPrice").value = "50";
-      document.getElementById("tripBadge").value = "Bluvi Trip";
+      document.getElementById("tripMaxGuests").value = "6";
+      document.getElementById("tripBadge").value = "Featured Trip";
       document.getElementById("tripLocation").value = "Hurghada";
       document.getElementById("tripIsPrivate").checked = false;
-      document.getElementById("tripImage").value = "";
-      document.getElementById("tripShortDesc").value = "";
+      updateTripImgPreview();
     }
 
-    function resetDefaults() {
-      localStorage.removeItem(TRIPS_STORAGE_KEY);
-      localStorage.removeItem(CFG_STORAGE_KEY);
-      adminConfig = { ...(typeof DEFAULT_SITE_CONFIG !== "undefined" ? DEFAULT_SITE_CONFIG : {}) };
-      adminTrips = getBaseTrips();
-      fillConfigForm();
-      renderAdminList();
+    function renderAdminList() {
+      const filter = document.getElementById("filterTripsAdmin").value;
+      document.getElementById("tripCount").textContent = adminTrips.length;
+      const container = document.getElementById("tripsList");
+      container.innerHTML = adminTrips.map((t, i) => {
+        if (filter !== "all" && t.category !== filter) return "";
+        const priceVal = t.pricePerPerson ?? t.price ?? 0;
+        return `
+          <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <img src="${t.image}" alt="${t.title}" class="w-16 h-16 rounded-xl object-cover bg-slate-100 border border-slate-200">
+              <div>
+                <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 mb-1">${t.category}</span>
+                <p class="font-bold text-sm text-slate-900">${t.title}</p>
+                <p class="text-xs text-slate-500">${t.currency}${priceVal} • ${t.duration} • ID: ${t.id}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="editTrip(${i})" class="px-3.5 py-1.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold">
+                <i class="fa-solid fa-pen mr-1"></i>Edit
+              </button>
+              <button type="button" onclick="deleteTrip(${i})" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold border border-red-200">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function buildDataJsOutput() {
-      const uiTextStr = typeof UI_TEXT !== "undefined" ? JSON.stringify(UI_TEXT, null, 2) : "{}";
+      collectAllSections();
       return [
         `const DEFAULT_SITE_CONFIG = ${JSON.stringify(adminConfig, null, 2)};`,
-        `const UI_TEXT = ${uiTextStr};`,
+        `const UI_TEXT = ${JSON.stringify(adminUiText, null, 2)};`,
         `const DEFAULT_TRIPS_DATA = ${JSON.stringify(adminTrips, null, 2)};`
       ].join("\n\n");
     }
@@ -603,41 +1023,70 @@
       URL.revokeObjectURL(url);
     }
 
-    function copyDataJs() {
-      navigator.clipboard?.writeText(buildDataJsOutput());
-      alert("Copied updated data.js to clipboard.");
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = "";
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
     }
 
-    function renderAdminList() {
-      document.getElementById("tripCount").textContent = adminTrips.length;
-      const container = document.getElementById("tripsList");
-      container.innerHTML = adminTrips.map((t, i) => {
-        const priceVal = t.pricePerPerson ?? t.price ?? 0;
-        return `
-          <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <img src="${t.image}" alt="${t.title}" class="w-14 h-14 rounded-xl object-cover bg-slate-100">
-              <div>
-                <p class="font-bold text-sm text-slate-900">${t.title}</p>
-                <p class="text-xs text-slate-500">${t.category} • ${t.currency}${priceVal} • ID: ${t.id}</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="editTrip(${i})" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold">
-                Edit
-              </button>
-              <button type="button" onclick="deleteTrip(${i})" class="px-3 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold">
-                Delete
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
+    async function publishToGitHub() {
+      saveAllSections();
+      const gh = saveGhSettings(false);
+      const btn = document.getElementById("publishGithubBtn");
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Publishing...`;
+      setBanner("Syncing full website data to GitHub...", "text-sky-700");
+
+      const encodedPath = gh.path.split("/").map(encodeURIComponent).join("/");
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${encodedPath}`;
+      const headers = {
+        "Authorization": `Bearer ${gh.token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      try {
+        let sha;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch)}`, { headers });
+        if (getRes.ok) {
+          sha = (await getRes.json()).sha;
+        } else if (getRes.status !== 404) {
+          const err = await getRes.json().catch(() => ({}));
+          throw new Error(err.message || `GitHub read error (${getRes.status})`);
+        }
+
+        const payload = {
+          message: `Publish full website updates via Bluvi CMS`,
+          content: utf8ToBase64(buildDataJsOutput()),
+          branch: gh.branch
+        };
+        if (sha) payload.sha = sha;
+
+        const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(payload) });
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          throw new Error(err.message || `GitHub write error (${putRes.status})`);
+        }
+
+        setBanner("Published to GitHub! Live site on Vercel will update automatically in ~30 seconds.", "text-emerald-700");
+      } catch (err) {
+        setBanner(`Publish error: ${err.message}`, "text-red-600");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    function resetDefaults() {
+      if (!confirm("Reset local browser drafts back to live data.js?")) return;
+      localStorage.removeItem(TRIPS_STORAGE_KEY);
+      localStorage.removeItem(CFG_STORAGE_KEY);
+      localStorage.removeItem(UI_STORAGE_KEY);
+      loadAll();
+      setBanner("Reset to live data.js defaults.", "text-slate-600");
     }
   </script>
-
-  <div id="bluvi-dashboard-root"></div>
-  <script src="app.js"></script>
-  <script src="dashboard.js"></script>
 </body>
 </html>
