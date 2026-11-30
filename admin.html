@@ -22,7 +22,7 @@
           <i class="fa-solid fa-water text-2xl"></i>
         </div>
         <h1 class="font-extrabold text-2xl text-slate-900">Bluvi Hurghada CMS</h1>
-        <p class="text-xs text-slate-500 mt-1">Full Website &amp; Excursions Control Center</p>
+        <p class="text-xs text-slate-500 mt-1">Full Website, Images &amp; Excursions Control Center</p>
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1.5">Admin Passcode</label>
@@ -48,7 +48,7 @@
           </div>
           <div>
             <h2 class="font-extrabold text-base tracking-wide">BLUVI HURGHADA</h2>
-            <p class="text-[11px] text-cyan-300">Website CMS v2.0</p>
+            <p class="text-[11px] text-cyan-300">Website CMS v3.0</p>
           </div>
         </div>
 
@@ -57,10 +57,13 @@
             <i class="fa-solid fa-ship w-4 text-center"></i><span>Excursions &amp; Prices</span>
           </button>
           <button type="button" onclick="switchTab('hero', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
-            <i class="fa-solid fa-house w-4 text-center"></i><span>Home &amp; Hero</span>
+            <i class="fa-solid fa-house w-4 text-center"></i><span>Home, Hero &amp; Categories</span>
           </button>
           <button type="button" onclick="switchTab('about', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
-            <i class="fa-solid fa-user-tie w-4 text-center"></i><span>About Us &amp; Team</span>
+            <i class="fa-solid fa-user-tie w-4 text-center"></i><span>About Us &amp; Owner Photo</span>
+          </button>
+          <button type="button" onclick="switchTab('sections', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
+            <i class="fa-solid fa-layer-group w-4 text-center"></i><span>Add Custom Sections</span>
           </button>
           <button type="button" onclick="switchTab('contact', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
             <i class="fa-solid fa-address-book w-4 text-center"></i><span>Contact &amp; Social</span>
@@ -72,7 +75,7 @@
             <i class="fa-solid fa-language w-4 text-center"></i><span>Buttons &amp; Labels</span>
           </button>
           <button type="button" onclick="switchTab('github', this)" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left text-sky-100 hover:bg-white/10 transition">
-            <i class="fa-brands fa-github w-4 text-center"></i><span>Brand &amp; GitHub Sync</span>
+            <i class="fa-brands fa-github w-4 text-center"></i><span>Logo &amp; GitHub Sync</span>
           </button>
         </nav>
       </div>
@@ -94,11 +97,11 @@
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4 sticky top-3 z-20">
         <div>
           <h1 id="pageHeaderTitle" class="font-extrabold text-lg sm:text-xl text-slate-900">Excursions &amp; Packages</h1>
-          <p id="globalStatusBanner" class="text-xs text-slate-500 mt-0.5">Save changes in any section, then click Publish Live to update the entire website.</p>
+          <p id="globalStatusBanner" class="text-xs text-slate-500 mt-0.5">Save your edits, then click Publish Live to GitHub to update the live website.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="saveAllSections()" class="px-4 py-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold transition">
-            <i class="fa-solid fa-floppy-disk mr-1.5"></i>Save Draft
+          <button type="button" onclick="saveAllSections()" class="px-4 py-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold transition shadow-sm">
+            <i class="fa-solid fa-floppy-disk mr-1.5"></i>Save All Changes
           </button>
           <button type="button" id="publishGithubBtn" onclick="publishToGitHub()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md transition">
             <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Publish Live to GitHub
@@ -112,10 +115,10 @@
       <!-- TAB 1: EXCURSIONS & TRIPS -->
       <div id="tab-trips" class="tab-panel space-y-6">
         <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 id="formTitle" class="font-bold text-base text-slate-900">Add / Edit Excursion</h2>
-            <button type="button" onclick="clearForm()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-              + New Blank Trip
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h2 id="formTitle" class="font-bold text-base text-slate-900">Add New Excursion / Trip</h2>
+            <button type="button" onclick="clearForm(true)" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-sm">
+              <i class="fa-solid fa-plus mr-1.5"></i>Add New Trip
             </button>
           </div>
 
@@ -197,10 +200,10 @@
             </div>
 
             <div class="md:col-span-2">
-              <label class="block text-xs font-bold text-slate-700 mb-1">Cover Image URL</label>
-              <div class="flex gap-2">
-                <input id="tripImage" type="url" required oninput="updateTripImgPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-                <img id="tripImagePreview" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Trip Image URL</label>
+              <div class="flex gap-2.5 items-center">
+                <input id="tripImage" type="url" required placeholder="https://..." oninput="previewImg('tripImage', 'tripImagePreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <img id="tripImagePreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
               </div>
             </div>
 
@@ -241,10 +244,10 @@
 
             <div class="md:col-span-3 flex items-center gap-3 pt-2">
               <button type="submit" class="px-6 py-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-sm font-bold shadow">
-                <i class="fa-solid fa-check mr-1.5"></i>Save Excursion to List
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i>Save Trip
               </button>
-              <button type="button" onclick="clearForm()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold">
-                Cancel / Clear
+              <button type="button" onclick="clearForm(false)" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold">
+                Clear Form
               </button>
             </div>
           </form>
@@ -265,10 +268,15 @@
         </section>
       </div>
 
-      <!-- TAB 2: HOME & HERO -->
+      <!-- TAB 2: HOME, HERO & CATEGORIES -->
       <div id="tab-hero" class="tab-panel hidden space-y-6">
         <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">Hero Banner &amp; Main Headlines</h2>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h2 class="font-bold text-base text-slate-900">Hero Banner, Image &amp; Main Headlines</h2>
+            <button type="button" onclick="saveAllSections()" class="px-4 py-1.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>Save Home Section
+            </button>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold mb-1">Hero Top Badge (EN)</label>
@@ -303,7 +311,10 @@
             </div>
             <div>
               <label class="block text-xs font-bold mb-1">Hero Background Image URL</label>
-              <input id="cfgHeroBgImage" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <div class="flex gap-2 items-center">
+                <input id="cfgHeroBgImage" type="url" oninput="previewImg('cfgHeroBgImage', 'heroBgPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <img id="heroBgPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
+              </div>
             </div>
             <div class="md:col-span-2">
               <label class="block text-xs font-bold mb-1">Hero Background Video URL (optional)</label>
@@ -313,31 +324,52 @@
         </section>
 
         <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">4 Category Cards on Home Page (EN / DE)</h2>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h2 class="font-bold text-base text-slate-900">4 Category Cards on Home Page (Titles, Text &amp; Images)</h2>
+            <button type="button" onclick="saveAllSections()" class="px-4 py-1.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>Save Categories
+            </button>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-3.5 rounded-xl bg-slate-50 space-y-2">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2">
               <p class="text-xs font-extrabold text-sky-900">1. Private Speedboats</p>
+              <div class="flex gap-2 items-center">
+                <input id="cfgCatSpeedImage" type="url" placeholder="Category Image URL" oninput="previewImg('cfgCatSpeedImage', 'prevCatSpeed')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                <img id="prevCatSpeed" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-white border border-slate-200 flex-shrink-0">
+              </div>
               <input id="uiEnCatSpeedTitle" placeholder="Title EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
               <input id="uiDeCatSpeedTitle" placeholder="Title DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
               <textarea id="uiEnCatSpeedDesc" rows="2" placeholder="Description EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
               <textarea id="uiDeCatSpeedDesc" rows="2" placeholder="Description DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 space-y-2">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2">
               <p class="text-xs font-extrabold text-sky-900">2. Island Trips</p>
+              <div class="flex gap-2 items-center">
+                <input id="cfgCatIslandImage" type="url" placeholder="Category Image URL" oninput="previewImg('cfgCatIslandImage', 'prevCatIsland')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                <img id="prevCatIsland" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-white border border-slate-200 flex-shrink-0">
+              </div>
               <input id="uiEnCatIslandTitle" placeholder="Title EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
               <input id="uiDeCatIslandTitle" placeholder="Title DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
               <textarea id="uiEnCatIslandDesc" rows="2" placeholder="Description EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
               <textarea id="uiDeCatIslandDesc" rows="2" placeholder="Description DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 space-y-2">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2">
               <p class="text-xs font-extrabold text-sky-900">3. Sea &amp; Intro Dive</p>
+              <div class="flex gap-2 items-center">
+                <input id="cfgCatSeaImage" type="url" placeholder="Category Image URL" oninput="previewImg('cfgCatSeaImage', 'prevCatSea')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                <img id="prevCatSea" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-white border border-slate-200 flex-shrink-0">
+              </div>
               <input id="uiEnCatSeaTitle" placeholder="Title EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
               <input id="uiDeCatSeaTitle" placeholder="Title DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
               <textarea id="uiEnCatSeaDesc" rows="2" placeholder="Description EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
               <textarea id="uiDeCatSeaDesc" rows="2" placeholder="Description DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 space-y-2">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2">
               <p class="text-xs font-extrabold text-sky-900">4. Desert &amp; Culture</p>
+              <div class="flex gap-2 items-center">
+                <input id="cfgCatSafariImage" type="url" placeholder="Category Image URL" oninput="previewImg('cfgCatSafariImage', 'prevCatSafari')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                <img id="prevCatSafari" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-white border border-slate-200 flex-shrink-0">
+              </div>
               <input id="uiEnCatSafariTitle" placeholder="Title EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
               <input id="uiDeCatSafariTitle" placeholder="Title DE" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
               <textarea id="uiEnCatSafariDesc" rows="2" placeholder="Description EN" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
@@ -347,10 +379,35 @@
         </section>
       </div>
 
-      <!-- TAB 3: ABOUT US & TEAM -->
+      <!-- TAB 3: ABOUT US & OWNER PHOTO -->
       <div id="tab-about" class="tab-panel hidden space-y-6">
-        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">About Us Page &amp; Captain / Owner Profile</h2>
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h2 class="font-bold text-base text-slate-900">About Us Page, Banner &amp; Owner / Captain Profile</h2>
+            <button type="button" onclick="saveAllSections()" class="px-4 py-1.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>Save About Us
+            </button>
+          </div>
+
+          <!-- Owner Photo Card -->
+          <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 flex flex-col sm:flex-row items-center gap-4">
+            <img id="ownerPhotoPreview" src="" alt="Owner Photo" class="w-24 h-24 rounded-2xl object-cover bg-white border-2 border-sky-300 shadow-sm flex-shrink-0">
+            <div class="w-full space-y-2">
+              <label class="block text-xs font-extrabold text-sky-950">Owner / Captain Photo URL (About Us Profile Image)</label>
+              <input id="cfgOwnerImage" type="url" placeholder="https://..." oninput="previewImg('cfgOwnerImage', 'ownerPhotoPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+              <p class="text-[11px] text-slate-600">Paste any direct image link to update the owner/team photo in the About Us section.</p>
+            </div>
+          </div>
+
+          <!-- About Page Banner Image -->
+          <div>
+            <label class="block text-xs font-bold mb-1">About Us Page Banner Image URL</label>
+            <div class="flex gap-2.5 items-center">
+              <input id="cfgAboutBannerImage" type="url" placeholder="https://..." oninput="previewImg('cfgAboutBannerImage', 'aboutBannerPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <img id="aboutBannerPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label class="block text-xs font-bold mb-1">Owner / Team Name</label>
@@ -376,10 +433,6 @@
               <label class="block text-xs font-bold mb-1">Badge (DE)</label>
               <input id="cfgOwnerBadgeDe" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
             </div>
-            <div class="md:col-span-3">
-              <label class="block text-xs font-bold mb-1">Owner / Team Photo URL (optional)</label>
-              <input id="cfgOwnerImage" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-            </div>
             <div>
               <label class="block text-xs font-bold mb-1">About Section Heading (EN)</label>
               <input id="cfgOwnerHeading" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
@@ -390,11 +443,11 @@
             </div>
             <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold mb-1">Owner / Team Story (EN)</label>
+                <label class="block text-xs font-bold mb-1">Owner / Team Bio (EN)</label>
                 <textarea id="cfgOwnerStory" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
               </div>
               <div>
-                <label class="block text-xs font-bold mb-1">Owner / Team Story (DE)</label>
+                <label class="block text-xs font-bold mb-1">Owner / Team Bio (DE)</label>
                 <textarea id="cfgOwnerStoryDe" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
               </div>
               <div>
@@ -410,10 +463,85 @@
         </section>
       </div>
 
-      <!-- TAB 4: CONTACT & SOCIAL -->
+      <!-- TAB 4: ADD CUSTOM SECTIONS -->
+      <div id="tab-sections" class="tab-panel hidden space-y-6">
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="font-bold text-base text-slate-900">Add New Website Section</h2>
+              <p class="text-xs text-slate-500">Create extra promotional blocks, fleet galleries, or announcements with custom images &amp; text.</p>
+            </div>
+            <button type="button" onclick="clearSectionForm()" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold">
+              <i class="fa-solid fa-plus mr-1"></i>New Section
+            </button>
+          </div>
+
+          <form onsubmit="saveCustomSection(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="hidden" id="secEditIndex" value="-1">
+            <div>
+              <label class="block text-xs font-bold mb-1">Section Title (EN)</label>
+              <input id="secTitleEn" type="text" required placeholder="e.g., VIP Marina Yacht Fleet" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Section Title (DE)</label>
+              <input id="secTitleDe" type="text" placeholder="e.g., VIP Marina Yachtflotte" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Badge / Subtitle (EN)</label>
+              <input id="secBadgeEn" type="text" placeholder="Exclusive Experience" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Badge / Subtitle (DE)</label>
+              <input id="secBadgeDe" type="text" placeholder="Exklusives Erlebnis" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold mb-1">Section Image URL</label>
+              <div class="flex gap-2.5 items-center">
+                <input id="secImage" type="url" placeholder="https://..." oninput="previewImg('secImage', 'secImgPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <img id="secImgPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Content / Description (EN)</label>
+              <textarea id="secBodyEn" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Content / Description (DE)</label>
+              <textarea id="secBodyDe" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div class="md:col-span-2 flex items-center gap-3">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold">
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i>Save Section
+              </button>
+              <button type="button" onclick="clearSectionForm()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold">
+                Clear
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h2 class="font-bold text-base text-slate-900 mb-3">Saved Custom Sections (<span id="secCount">0</span>)</h2>
+          <div id="customSectionsList" class="divide-y divide-slate-100"></div>
+        </section>
+      </div>
+
+      <!-- TAB 5: CONTACT & SOCIAL -->
       <div id="tab-contact" class="tab-panel hidden space-y-6">
         <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">Direct Contact, Location &amp; Social Media</h2>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h2 class="font-bold text-base text-slate-900">Direct Contact, Banner Image &amp; Social Media</h2>
+            <button type="button" onclick="saveAllSections()" class="px-4 py-1.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>Save Contact Info
+            </button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Contact Page Banner Image URL</label>
+            <div class="flex gap-2.5 items-center">
+              <input id="cfgContactBannerImage" type="url" placeholder="https://..." oninput="previewImg('cfgContactBannerImage', 'contactBannerPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <img id="contactBannerPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
+            </div>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label class="block text-xs font-bold mb-1">Phone Display</label>
@@ -455,10 +583,22 @@
         </section>
       </div>
 
-      <!-- TAB 5: POLICIES -->
+      <!-- TAB 6: POLICIES -->
       <div id="tab-policies" class="tab-panel hidden space-y-6">
         <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">Payment &amp; Refund Policies (EN / DE)</h2>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h2 class="font-bold text-base text-slate-900">Payment &amp; Refund Policies (EN / DE)</h2>
+            <button type="button" onclick="saveAllSections()" class="px-4 py-1.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>Save Policies
+            </button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Policies Page Banner Image URL</label>
+            <div class="flex gap-2.5 items-center">
+              <input id="cfgPolicyBannerImage" type="url" placeholder="https://..." oninput="previewImg('cfgPolicyBannerImage', 'policyBannerPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <img id="policyBannerPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0">
+            </div>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold mb-1">Payment Policy (EN)</label>
@@ -480,18 +620,28 @@
         </section>
       </div>
 
-      <!-- TAB 6: BUTTONS & UI LABELS -->
+      <!-- TAB 7: BUTTONS & UI LABELS -->
       <div id="tab-buttons" class="tab-panel hidden space-y-6">
         <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">Navigation Menu &amp; Action Buttons (EN / DE)</h2>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h2 class="font-bold text-base text-slate-900">Navigation Menu &amp; Action Buttons (EN / DE)</h2>
+            <button type="button" onclick="saveAllSections()" class="px-4 py-1.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>Save Labels
+            </button>
+          </div>
           <div id="uiButtonsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </section>
       </div>
 
-      <!-- TAB 7: BRAND & GITHUB SYNC -->
+      <!-- TAB 8: LOGO & GITHUB SYNC -->
       <div id="tab-github" class="tab-panel hidden space-y-6">
         <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">Brand Identity &amp; Custom Scripts</h2>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h2 class="font-bold text-base text-slate-900">Brand Logo, Identity &amp; Custom Scripts</h2>
+            <button type="button" onclick="saveAllSections()" class="px-4 py-1.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>Save Brand Settings
+            </button>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label class="block text-xs font-bold mb-1">Brand Name</label>
@@ -502,8 +652,11 @@
               <input id="cfgTagline" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
             </div>
             <div>
-              <label class="block text-xs font-bold mb-1">Custom Logo URL (optional)</label>
-              <input id="cfgCustomLogoUrl" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <label class="block text-xs font-bold mb-1">Website Logo Image URL</label>
+              <div class="flex gap-2 items-center">
+                <input id="cfgCustomLogoUrl" type="url" placeholder="https://..." oninput="previewImg('cfgCustomLogoUrl', 'logoPreview')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <img id="logoPreview" src="" alt="" class="w-10 h-10 rounded-lg object-contain bg-slate-100 border border-slate-200 flex-shrink-0">
+              </div>
             </div>
             <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -565,12 +718,14 @@
     const TRIPS_STORAGE_KEY = "bluvi_hurghada_trips_v9";
     const CFG_STORAGE_KEY = "bluvi_hurghada_config_v9";
     const UI_STORAGE_KEY = "bluvi_hurghada_ui_v9";
+    const SEC_STORAGE_KEY = "bluvi_hurghada_sections_v1";
     const GH_STORAGE_KEY = "bluvi_hurghada_gh_v1";
     const DEFAULT_GH_TOKEN = ["github_pat_11CWABSEQ0RFSWAISpYyLA", "_ocKJoE6DEzGSCwZdYBVJvpep9llZhSOg0IJ4jYreHGSLNUFWIIM7RbQT0Fa"].join("");
 
     let adminTrips = [];
     let adminConfig = {};
     let adminUiText = { en: {}, de: {} };
+    let adminSections = [];
 
     const EDITABLE_UI_KEYS = [
       { key: "ratingBadge", label: "Header Rating Badge" },
@@ -593,6 +748,12 @@
       { key: "directChannels", label: "Contact Channels Heading" }
     ];
 
+    function previewImg(inputId, imgId) {
+      const inp = document.getElementById(inputId);
+      const img = document.getElementById(imgId);
+      if (inp && img) img.src = inp.value.trim() || "";
+    }
+
     function switchTab(tabName, btnEl) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
       const target = document.getElementById(`tab-${tabName}`);
@@ -603,12 +764,13 @@
 
       const titles = {
         trips: "Excursions & Packages Manager",
-        hero: "Home Page & Hero Settings",
-        about: "About Us & Captain / Team Profile",
-        contact: "Contact Info & Social Media",
+        hero: "Home Page, Hero & Category Images",
+        about: "About Us & Owner / Captain Photo",
+        sections: "Add & Manage Custom Website Sections",
+        contact: "Contact Info, Banner & Social Media",
         policies: "Payment & Refund Policies",
         buttons: "Website Buttons & Multilingual Labels",
-        github: "Brand Identity & GitHub Sync"
+        github: "Logo, Brand Identity & GitHub Sync"
       };
       document.getElementById("pageHeaderTitle").textContent = titles[tabName] || "Bluvi CMS";
     }
@@ -696,18 +858,29 @@
         adminTrips = getBaseTrips();
       }
 
+      const baseSecs = typeof CUSTOM_SECTIONS !== "undefined" ? JSON.parse(JSON.stringify(CUSTOM_SECTIONS)) : [];
+      try {
+        const savedSecs = JSON.parse(localStorage.getItem(SEC_STORAGE_KEY) || "null");
+        adminSections = Array.isArray(savedSecs) ? savedSecs : baseSecs;
+      } catch {
+        adminSections = baseSecs;
+      }
+
       fillAllForms();
       renderAdminList();
+      renderCustomSectionsList();
     }
 
     function fillAllForms() {
-      // Brand & Hero
+      // Brand & Logo
       document.getElementById("cfgBrandName").value = adminConfig.brandName || "Bluvi";
       document.getElementById("cfgTagline").value = adminConfig.tagline || "";
       document.getElementById("cfgCustomLogoUrl").value = adminConfig.customLogoUrl || "";
+      previewImg("cfgCustomLogoUrl", "logoPreview");
       document.getElementById("cfgCustomHead").value = adminConfig.customHeadCode || "";
       document.getElementById("cfgCustomBody").value = adminConfig.customBodyCode || "";
 
+      // Hero
       document.getElementById("cfgHeroBadge").value = adminConfig.heroBadge || "";
       document.getElementById("cfgHeroBadgeDe").value = adminConfig.heroBadgeDe || "";
       document.getElementById("cfgHeroTitle").value = adminConfig.heroTitle || "";
@@ -716,37 +889,49 @@
       document.getElementById("cfgHeroSubDe").value = adminConfig.heroSubDe || "";
       document.getElementById("cfgHeroBgType").value = adminConfig.heroBgType || "image";
       document.getElementById("cfgHeroBgImage").value = adminConfig.heroBgImage || "";
+      previewImg("cfgHeroBgImage", "heroBgPreview");
       document.getElementById("cfgHeroBgVideo").value = adminConfig.heroBgVideo || "";
 
-      // Categories
+      // Categories + Images
+      document.getElementById("cfgCatSpeedImage").value = adminConfig.catSpeedImage || "";
+      previewImg("cfgCatSpeedImage", "prevCatSpeed");
       document.getElementById("uiEnCatSpeedTitle").value = adminUiText.en.catSpeedTitle || "";
       document.getElementById("uiDeCatSpeedTitle").value = adminUiText.de.catSpeedTitle || "";
       document.getElementById("uiEnCatSpeedDesc").value = adminUiText.en.catSpeedDesc || "";
       document.getElementById("uiDeCatSpeedDesc").value = adminUiText.de.catSpeedDesc || "";
 
+      document.getElementById("cfgCatIslandImage").value = adminConfig.catIslandImage || "";
+      previewImg("cfgCatIslandImage", "prevCatIsland");
       document.getElementById("uiEnCatIslandTitle").value = adminUiText.en.catIslandTitle || "";
       document.getElementById("uiDeCatIslandTitle").value = adminUiText.de.catIslandTitle || "";
       document.getElementById("uiEnCatIslandDesc").value = adminUiText.en.catIslandDesc || "";
       document.getElementById("uiDeCatIslandDesc").value = adminUiText.de.catIslandDesc || "";
 
+      document.getElementById("cfgCatSeaImage").value = adminConfig.catSeaImage || "";
+      previewImg("cfgCatSeaImage", "prevCatSea");
       document.getElementById("uiEnCatSeaTitle").value = adminUiText.en.catSeaTitle || "";
       document.getElementById("uiDeCatSeaTitle").value = adminUiText.de.catSeaTitle || "";
       document.getElementById("uiEnCatSeaDesc").value = adminUiText.en.catSeaDesc || "";
       document.getElementById("uiDeCatSeaDesc").value = adminUiText.de.catSeaDesc || "";
 
+      document.getElementById("cfgCatSafariImage").value = adminConfig.catSafariImage || "";
+      previewImg("cfgCatSafariImage", "prevCatSafari");
       document.getElementById("uiEnCatSafariTitle").value = adminUiText.en.catSafariTitle || "";
       document.getElementById("uiDeCatSafariTitle").value = adminUiText.de.catSafariTitle || "";
       document.getElementById("uiEnCatSafariDesc").value = adminUiText.en.catSafariDesc || "";
       document.getElementById("uiDeCatSafariDesc").value = adminUiText.de.catSafariDesc || "";
 
-      // About Us
+      // About Us & Owner Image
+      document.getElementById("cfgOwnerImage").value = adminConfig.ownerImage || "";
+      previewImg("cfgOwnerImage", "ownerPhotoPreview");
+      document.getElementById("cfgAboutBannerImage").value = adminConfig.aboutBannerImage || "";
+      previewImg("cfgAboutBannerImage", "aboutBannerPreview");
       document.getElementById("cfgOwnerName").value = adminConfig.ownerName || "";
       document.getElementById("cfgOwnerTitle").value = adminConfig.ownerTitle || "";
       document.getElementById("cfgOwnerTitleDe").value = adminConfig.ownerTitleDe || "";
       document.getElementById("cfgOwnerSubtitle").value = adminConfig.ownerSubtitle || "";
       document.getElementById("cfgOwnerBadge").value = adminConfig.ownerBadge || "";
       document.getElementById("cfgOwnerBadgeDe").value = adminConfig.ownerBadgeDe || "";
-      document.getElementById("cfgOwnerImage").value = adminConfig.ownerImage || "";
       document.getElementById("cfgOwnerHeading").value = adminConfig.ownerHeading || "";
       document.getElementById("cfgOwnerHeadingDe").value = adminConfig.ownerHeadingDe || "";
       document.getElementById("cfgOwnerStory").value = adminConfig.ownerStory || "";
@@ -755,6 +940,8 @@
       document.getElementById("cfgAboutStoryDe").value = adminConfig.aboutStoryDe || "";
 
       // Contact & Social
+      document.getElementById("cfgContactBannerImage").value = adminConfig.contactBannerImage || "";
+      previewImg("cfgContactBannerImage", "contactBannerPreview");
       document.getElementById("cfgPhone").value = adminConfig.phone || "";
       document.getElementById("cfgWhatsapp").value = adminConfig.whatsappNumber || "";
       document.getElementById("cfgWhatsappDisplay").value = adminConfig.whatsappDisplay || "";
@@ -766,6 +953,8 @@
       document.getElementById("cfgFacebook").value = adminConfig.facebookUrl || "";
 
       // Policies
+      document.getElementById("cfgPolicyBannerImage").value = adminConfig.policyBannerImage || "";
+      previewImg("cfgPolicyBannerImage", "policyBannerPreview");
       document.getElementById("cfgPaymentPolicy").value = adminConfig.paymentPolicy || "";
       document.getElementById("cfgPaymentPolicyDe").value = adminConfig.paymentPolicyDe || "";
       document.getElementById("cfgRefundPolicy").value = adminConfig.refundPolicy || "";
@@ -801,19 +990,25 @@
         heroBgType: document.getElementById("cfgHeroBgType").value,
         heroBgImage: document.getElementById("cfgHeroBgImage").value.trim(),
         heroBgVideo: document.getElementById("cfgHeroBgVideo").value.trim(),
+        catSpeedImage: document.getElementById("cfgCatSpeedImage").value.trim(),
+        catIslandImage: document.getElementById("cfgCatIslandImage").value.trim(),
+        catSeaImage: document.getElementById("cfgCatSeaImage").value.trim(),
+        catSafariImage: document.getElementById("cfgCatSafariImage").value.trim(),
+        ownerImage: document.getElementById("cfgOwnerImage").value.trim(),
+        aboutBannerImage: document.getElementById("cfgAboutBannerImage").value.trim(),
         ownerName: document.getElementById("cfgOwnerName").value.trim(),
         ownerTitle: document.getElementById("cfgOwnerTitle").value.trim(),
         ownerTitleDe: document.getElementById("cfgOwnerTitleDe").value.trim(),
         ownerSubtitle: document.getElementById("cfgOwnerSubtitle").value.trim(),
         ownerBadge: document.getElementById("cfgOwnerBadge").value.trim(),
         ownerBadgeDe: document.getElementById("cfgOwnerBadgeDe").value.trim(),
-        ownerImage: document.getElementById("cfgOwnerImage").value.trim(),
         ownerHeading: document.getElementById("cfgOwnerHeading").value.trim(),
         ownerHeadingDe: document.getElementById("cfgOwnerHeadingDe").value.trim(),
         ownerStory: document.getElementById("cfgOwnerStory").value.trim(),
         ownerStoryDe: document.getElementById("cfgOwnerStoryDe").value.trim(),
         aboutStory: document.getElementById("cfgAboutStory").value.trim(),
         aboutStoryDe: document.getElementById("cfgAboutStoryDe").value.trim(),
+        contactBannerImage: document.getElementById("cfgContactBannerImage").value.trim(),
         phone: document.getElementById("cfgPhone").value.trim(),
         whatsappNumber: document.getElementById("cfgWhatsapp").value.trim(),
         whatsappDisplay: document.getElementById("cfgWhatsappDisplay").value.trim(),
@@ -823,6 +1018,7 @@
         instagramUrl: document.getElementById("cfgInstagram").value.trim(),
         tiktokUrl: document.getElementById("cfgTiktok").value.trim(),
         facebookUrl: document.getElementById("cfgFacebook").value.trim(),
+        policyBannerImage: document.getElementById("cfgPolicyBannerImage").value.trim(),
         paymentPolicy: document.getElementById("cfgPaymentPolicy").value.trim(),
         paymentPolicyDe: document.getElementById("cfgPaymentPolicyDe").value.trim(),
         refundPolicy: document.getElementById("cfgRefundPolicy").value.trim(),
@@ -862,14 +1058,91 @@
       localStorage.setItem(CFG_STORAGE_KEY, JSON.stringify(adminConfig));
       localStorage.setItem(UI_STORAGE_KEY, JSON.stringify(adminUiText));
       localStorage.setItem(TRIPS_STORAGE_KEY, JSON.stringify(adminTrips));
-      setBanner("All sections saved locally. Click 'Publish Live to GitHub' to update the live website.", "text-emerald-700");
+      localStorage.setItem(SEC_STORAGE_KEY, JSON.stringify(adminSections));
+      setBanner("Saved! Now click 'Publish Live to GitHub' to update the live website.", "text-emerald-700");
     }
 
-    function updateTripImgPreview() {
-      const url = document.getElementById("tripImage").value.trim();
-      document.getElementById("tripImagePreview").src = url || "";
+    // Custom Sections CRUD
+    function saveCustomSection(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById("secEditIndex").value, 10);
+      const item = {
+        id: `sec-${Date.now()}`,
+        titleEn: document.getElementById("secTitleEn").value.trim(),
+        titleDe: document.getElementById("secTitleDe").value.trim() || document.getElementById("secTitleEn").value.trim(),
+        badgeEn: document.getElementById("secBadgeEn").value.trim(),
+        badgeDe: document.getElementById("secBadgeDe").value.trim(),
+        image: document.getElementById("secImage").value.trim(),
+        bodyEn: document.getElementById("secBodyEn").value.trim(),
+        bodyDe: document.getElementById("secBodyDe").value.trim() || document.getElementById("secBodyEn").value.trim()
+      };
+      if (idx >= 0 && idx < adminSections.length) {
+        adminSections[idx] = { ...adminSections[idx], ...item };
+      } else {
+        adminSections.push(item);
+      }
+      localStorage.setItem(SEC_STORAGE_KEY, JSON.stringify(adminSections));
+      renderCustomSectionsList();
+      clearSectionForm();
+      setBanner(`Saved custom section "${item.titleEn}". Click 'Publish Live to GitHub' to push live.`, "text-emerald-700");
     }
 
+    function editCustomSection(i) {
+      const s = adminSections[i];
+      if (!s) return;
+      document.getElementById("secEditIndex").value = i;
+      document.getElementById("secTitleEn").value = s.titleEn || "";
+      document.getElementById("secTitleDe").value = s.titleDe || "";
+      document.getElementById("secBadgeEn").value = s.badgeEn || "";
+      document.getElementById("secBadgeDe").value = s.badgeDe || "";
+      document.getElementById("secImage").value = s.image || "";
+      previewImg("secImage", "secImgPreview");
+      document.getElementById("secBodyEn").value = s.bodyEn || "";
+      document.getElementById("secBodyDe").value = s.bodyDe || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteCustomSection(i) {
+      if (!confirm("Delete this custom section?")) return;
+      adminSections.splice(i, 1);
+      localStorage.setItem(SEC_STORAGE_KEY, JSON.stringify(adminSections));
+      renderCustomSectionsList();
+      setBanner("Custom section deleted. Click 'Publish Live to GitHub' to update live site.", "text-amber-700");
+    }
+
+    function clearSectionForm() {
+      document.getElementById("secEditIndex").value = "-1";
+      ["secTitleEn", "secTitleDe", "secBadgeEn", "secBadgeDe", "secImage", "secBodyEn", "secBodyDe"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      previewImg("secImage", "secImgPreview");
+    }
+
+    function renderCustomSectionsList() {
+      document.getElementById("secCount").textContent = adminSections.length;
+      const box = document.getElementById("customSectionsList");
+      if (!adminSections.length) {
+        box.innerHTML = `<p class="text-xs text-slate-400 py-3">No custom sections added yet. Use the form above to add a new section.</p>`;
+        return;
+      }
+      box.innerHTML = adminSections.map((s, i) => `
+        <div class="py-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            ${s.image ? `<img src="${s.image}" class="w-14 h-14 rounded-xl object-cover border border-slate-200">` : `<div class="w-14 h-14 rounded-xl bg-sky-100 text-sky-900 flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></div>`}
+            <div>
+              <p class="font-bold text-sm text-slate-900">${s.titleEn}</p>
+              <p class="text-xs text-slate-500 line-clamp-1">${s.bodyEn}</p>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="editCustomSection(${i})" class="px-3 py-1.5 rounded-xl bg-sky-900 text-white text-xs font-bold">Edit</button>
+            <button type="button" onclick="deleteCustomSection(${i})" class="px-3 py-1.5 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Trips CRUD
     function linesToArray(str) {
       return str.split("\n").map(s => s.trim()).filter(Boolean);
     }
@@ -919,7 +1192,7 @@
 
       localStorage.setItem(TRIPS_STORAGE_KEY, JSON.stringify(adminTrips));
       renderAdminList();
-      clearForm();
+      clearForm(false);
       setBanner(`Saved excursion "${title}". Click 'Publish Live to GitHub' when ready.`, "text-emerald-700");
     }
 
@@ -941,7 +1214,7 @@
       document.getElementById("tripMaxGuests").value = t.maxGuests || 6;
       document.getElementById("tripIsPrivate").checked = Boolean(t.isPrivateBoat);
       document.getElementById("tripImage").value = t.image || "";
-      updateTripImgPreview();
+      previewImg("tripImage", "tripImagePreview");
       document.getElementById("tripShortDesc").value = t.shortDesc || "";
       document.getElementById("tripShortDescDe").value = t.shortDescDe || "";
       document.getElementById("tripFullDesc").value = t.fullDesc || "";
@@ -960,9 +1233,9 @@
       setBanner("Excursion removed from list. Click 'Publish Live to GitHub' to update live site.", "text-amber-700");
     }
 
-    function clearForm() {
+    function clearForm(focusNew = false) {
       document.getElementById("editIndex").value = "-1";
-      document.getElementById("formTitle").textContent = "Add New Excursion";
+      document.getElementById("formTitle").textContent = "Add New Excursion / Trip";
       ["tripId", "tripTitle", "tripTitleDe", "tripImage", "tripShortDesc", "tripShortDescDe", "tripFullDesc", "tripFullDescDe", "tripHighlights", "tripIncluded", "tripRequirements"].forEach(id => {
         document.getElementById(id).value = "";
       });
@@ -971,7 +1244,11 @@
       document.getElementById("tripBadge").value = "Featured Trip";
       document.getElementById("tripLocation").value = "Hurghada";
       document.getElementById("tripIsPrivate").checked = false;
-      updateTripImgPreview();
+      previewImg("tripImage", "tripImagePreview");
+      if (focusNew) {
+        document.getElementById("tripId").focus();
+        setBanner("Fill in the new trip details and click 'Save Trip'.", "text-sky-700");
+      }
     }
 
     function renderAdminList() {
@@ -1009,6 +1286,7 @@
       return [
         `const DEFAULT_SITE_CONFIG = ${JSON.stringify(adminConfig, null, 2)};`,
         `const UI_TEXT = ${JSON.stringify(adminUiText, null, 2)};`,
+        `const CUSTOM_SECTIONS = ${JSON.stringify(adminSections, null, 2)};`,
         `const DEFAULT_TRIPS_DATA = ${JSON.stringify(adminTrips, null, 2)};`
       ].join("\n\n");
     }
@@ -1047,24 +1325,43 @@
         "Content-Type": "application/json"
       };
 
-      try {
-        let sha;
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch)}`, { headers });
+      const fetchLatestSha = async () => {
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch)}&_t=${Date.now()}`, {
+          headers,
+          cache: "no-store"
+        });
         if (getRes.ok) {
-          sha = (await getRes.json()).sha;
-        } else if (getRes.status !== 404) {
-          const err = await getRes.json().catch(() => ({}));
-          throw new Error(err.message || `GitHub read error (${getRes.status})`);
+          return (await getRes.json()).sha;
         }
+        if (getRes.status === 404) return undefined;
+        const err = await getRes.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub read error (${getRes.status})`);
+      };
 
+      const pushFile = async (sha) => {
         const payload = {
           message: `Publish full website updates via Bluvi CMS`,
           content: utf8ToBase64(buildDataJsOutput()),
           branch: gh.branch
         };
         if (sha) payload.sha = sha;
+        return fetch(apiUrl, {
+          method: "PUT",
+          headers,
+          cache: "no-store",
+          body: JSON.stringify(payload)
+        });
+      };
 
-        const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(payload) });
+      try {
+        let sha = await fetchLatestSha();
+        let putRes = await pushFile(sha);
+
+        if (putRes.status === 409) {
+          sha = await fetchLatestSha();
+          putRes = await pushFile(sha);
+        }
+
         if (!putRes.ok) {
           const err = await putRes.json().catch(() => ({}));
           throw new Error(err.message || `GitHub write error (${putRes.status})`);
@@ -1084,6 +1381,7 @@
       localStorage.removeItem(TRIPS_STORAGE_KEY);
       localStorage.removeItem(CFG_STORAGE_KEY);
       localStorage.removeItem(UI_STORAGE_KEY);
+      localStorage.removeItem(SEC_STORAGE_KEY);
       loadAll();
       setBanner("Reset to live data.js defaults.", "text-slate-600");
     }
