@@ -15,7 +15,7 @@ const DEFAULT_SITE_CONFIG = {
   "customBodyCode": "",
   "heroBgType": "video",
   "heroBgImage": "https://www.swisstransfer.com/dl/01a22c5b-2fbb-7618-8ac7-8ea38a07f526",
-  "heroBgVideo": "",
+  "heroBgVideo": "https://raw.githubusercontent.com/bluvihurghada-HUSEIN/bluvi-trips/main/uploads/1796041345796_qo6vzh_B8C8FC30-344B-4B6D-B0B0-022BF007A8BA.mp4",
   "heroTitle": "Private Speedboats & Red Sea Adventures in Hurghada",
   "heroTitleDe": "Private Schnellboote & Rotes-Meer-Erlebnisse in Hurghada",
   "heroSub": "Skip the crowds with private speedboats, beginner intro dives, island escapes, Dolphin House cruises, and desert safaris.",
