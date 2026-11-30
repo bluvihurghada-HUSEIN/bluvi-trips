@@ -211,9 +211,9 @@ const DEFAULT_TRIPS_DATA = [
     "title": "Private Speedboat: Dolphin Watching & Reef Snorkeling (4 Hours)",
     "titleDe": "Privates Schnellboot: Delfinbeobachtung & Riffschnorcheln (4 Stunden)",
     "duration": "4 Hours",
-    "durationDe": "4 Stunden",
+    "durationDe": "4 Hours",
     "location": "Hurghada",
-    "pricePerPerson": 240,
+    "pricePerPerson": 10000,
     "currency": "€",
     "unitLabel": "speedboat (up to 6 guests)",
     "unitLabelDe": "Schnellboot (bis zu 6 Gäste)",
@@ -221,23 +221,19 @@ const DEFAULT_TRIPS_DATA = [
     "maxGuests": 6,
     "image": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
     "shortDesc": "Search for wild Red Sea dolphins on a fast, agile private speedboat that lets you reach dolphin pods quickly and snorkel pristine coral reefs in total privacy.",
-    "shortDescDe": "Beobachten Sie wilde Delfine im Roten Meer auf einem schnellen, wendigen privaten Schnellboot und schnorcheln Sie an unberührten Korallenriffen.",
-    "fullDesc": "Experience the thrill of spotting wild spinner and bottlenose dolphins on a nimble private speedboat in Hurghada. Unlike slow group boats, a private speedboat covers more sea area smoothly and lets you enjoy respectful dolphin encounters plus two secluded coral reef snorkeling stops.",
-    "fullDescDe": "Erleben Sie wilde Delfine im Roten Meer auf einem privaten Schnellboot ab Hurghada. Schneller und flexibler als große Ausflugsboote – inklusive zwei privater Schnorchelstopps an bunten Korallenriffen.",
+    "shortDescDe": "Search for wild Red Sea dolphins on a fast, agile private speedboat that lets you reach dolphin pods quickly and snorkel pristine coral reefs in total privacy.",
+    "fullDesc": "Search for wild Red Sea dolphins on a fast, agile private speedboat that lets you reach dolphin pods quickly and snorkel pristine coral reefs in total privacy.",
+    "fullDescDe": "Search for wild Red Sea dolphins on a fast, agile private speedboat that lets you reach dolphin pods quickly and snorkel pristine coral reefs in total privacy.",
     "highlights": [
-      "4-hour private speedboat charter dedicated to dolphin spotting & reefs",
-      "High-speed agility to locate wild dolphins in open Red Sea waters",
-      "2 private snorkeling stops at vibrant coral gardens",
-      "Chilled drinks, fresh fruits, and full snorkeling equipment onboard"
+      "Private hotel pickup & drop-off in Hurghada",
+      "Experienced local crew & full safety support"
     ],
     "included": [
-      "Private Speedboat & Captain (4 Hours)",
-      "Snorkeling Equipment for All Guests",
-      "Chilled Soft Drinks, Water & Snacks",
-      "Hurghada Hotel Transfers"
+      "Hurghada Hotel Transfers",
+      "Professional Crew & Equipment"
     ],
     "requirements": [
-      "Maximum capacity: 6 guests per speedboat"
+      "Free cancellation up to 24 hours before departure"
     ]
   },
   {
