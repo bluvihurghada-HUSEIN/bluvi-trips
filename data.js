@@ -37,7 +37,8 @@ const DEFAULT_SITE_CONFIG = {
   "paymentPolicy": "Bookings can be confirmed directly via WhatsApp or email with clear pricing before departure.\nHotel pickup and drop-off in Hurghada are coordinated in advance based on your preferred date and trip.",
   "paymentPolicyDe": "Buchungen werden direkt per WhatsApp oder E-Mail mit transparenten Preisen vor Abreise abgestimmt.\nHoteltransfers in Hurghada werden vorab passend zu Ihrem Wunschdatum organisiert.",
   "refundPolicy": "Please notify us as early as possible if your plans change or if you need to reschedule your trip date.\nIn case of unsafe sea or weather conditions, trips may be rescheduled or refunded according to agreement.",
-  "refundPolicyDe": "Bitte informieren Sie uns frühzeitig, falls sich Ihre Reisepläne ändern oder Sie ein neues Datum wünschen.\nBei ungünstigen See- oder Wetterbedingungen wird nach Alternativen oder Rückerstattung abgestimmt."
+  "refundPolicyDe": "Bitte informieren Sie uns frühzeitig, falls sich Ihre Reisepläne ändern oder Sie ein neues Datum wünschen.\nBei ungünstigen See- oder Wetterbedingungen wird nach Alternativen oder Rückerstattung abgestimmt.",
+  "ownerImage": ""
 };
 
 const UI_TEXT = {
