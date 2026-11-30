@@ -48,7 +48,7 @@
           </div>
           <div>
             <h2 class="font-extrabold text-base tracking-wide">BLUVI HURGHADA</h2>
-            <p class="text-[11px] text-cyan-300">Website CMS v3.2</p>
+            <p class="text-[11px] text-cyan-300">Website CMS v3.5</p>
           </div>
         </div>
 
@@ -332,16 +332,16 @@
             <div class="md:col-span-2 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <label class="block text-xs font-extrabold text-sky-950">Hero Video (Direct .MP4 URL, YouTube Link, or Upload MP4 from Device)</label>
-                <span class="text-[11px] text-slate-500">Tip: Set "Active Hero Background Mode" above to <b>Video Background</b></span>
+                <span class="text-[11px] text-slate-500">Auto-switches to <b>Video Background</b> when link/file is added</span>
               </div>
               <div class="flex gap-2 items-center">
-                <input id="cfgHeroBgVideo" type="text" placeholder="https://example.com/sea.mp4 or YouTube URL" oninput="previewHeroVideo()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                <input id="cfgHeroBgVideo" type="text" placeholder="https://example.com/sea.mp4 or YouTube URL" oninput="onHeroVideoInput()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
                 <label class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer flex-shrink-0 inline-flex items-center gap-1.5">
                   <i class="fa-solid fa-video"></i><span>Upload Video</span>
                   <input type="file" accept="video/mp4,video/webm,video/*" class="hidden" onchange="uploadMediaToGitHub(this, 'cfgHeroBgVideo', null, true)">
                 </label>
               </div>
-              <div id="heroVideoPreviewBox" class="hidden rounded-xl overflow-hidden border border-slate-300 bg-black max-h-60 flex items-center justify-center"></div>
+              <div id="heroVideoPreviewBox" class="hidden rounded-xl overflow-hidden border border-slate-300 bg-black max-h-64 flex items-center justify-center"></div>
             </div>
           </div>
         </section>
@@ -790,6 +790,13 @@
     let adminConfig = {};
     let adminUiText = { en: {}, de: {} };
     let adminSections = [];
+    let githubQueue = Promise.resolve();
+
+    function enqueueGitHubTask(taskFn) {
+      const next = githubQueue.then(() => taskFn());
+      githubQueue = next.catch(() => {});
+      return next;
+    }
 
     const EDITABLE_UI_KEYS = [
       { key: "ratingBadge", label: "Header Rating Badge" },
@@ -820,7 +827,19 @@
         const id = ytMatch[1];
         return `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0`;
       }
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch) {
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      }
       return url;
+    }
+
+    function onHeroVideoInput() {
+      const val = document.getElementById("cfgHeroBgVideo").value.trim();
+      if (val) {
+        document.getElementById("cfgHeroBgType").value = "video";
+      }
+      previewHeroVideo();
     }
 
     function previewHeroVideo() {
@@ -833,7 +852,7 @@
       }
       const normalized = normalizeVideoUrl(raw);
       box.classList.remove("hidden");
-      if (normalized.includes("youtube.com/embed/")) {
+      if (normalized.includes("youtube.com/embed/") || normalized.includes("drive.google.com/file/")) {
         box.innerHTML = `<iframe src="${normalized}" class="w-full h-56 border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
       } else {
         box.innerHTML = `<video src="${normalized}" controls autoplay muted loop playsinline class="w-full max-h-56 object-contain"></video>`;
@@ -846,7 +865,7 @@
       if (inp && img) img.src = inp.value.trim() || "";
     }
 
-    async function uploadMediaToGitHub(fileInput, targetInputId, previewImgId, isVideo = false) {
+    function uploadMediaToGitHub(fileInput, targetInputId, previewImgId, isVideo = false) {
       const file = fileInput.files && fileInput.files[0];
       if (!file) return;
       if (file.size > 20 * 1024 * 1024) {
@@ -855,53 +874,63 @@
         return;
       }
 
-      const gh = saveGhSettings(false);
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const uploadPath = `uploads/${Date.now()}_${safeName}`;
-      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${uploadPath}`;
+      return enqueueGitHubTask(async () => {
+        const gh = saveGhSettings(false);
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const uniqueSuffix = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        const uploadPath = `uploads/${uniqueSuffix}_${safeName}`;
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${uploadPath}`;
 
-      setBanner(`Uploading "${file.name}" to GitHub...`, "text-sky-700");
+        setBanner(`Uploading "${file.name}" to GitHub...`, "text-sky-700");
 
-      try {
-        const base64Content = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result).split(",")[1]);
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
+        try {
+          const base64Content = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result).split(",")[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
 
-        const res = await fetch(apiUrl, {
-          method: "PUT",
-          headers: {
-            "Authorization": `Bearer ${gh.token}`,
-            "Accept": "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            message: `Upload media ${safeName} via Bluvi CMS`,
-            content: base64Content,
-            branch: gh.branch
-          })
-        });
+          const sendPut = () => fetch(apiUrl, {
+            method: "PUT",
+            cache: "no-store",
+            headers: {
+              "Authorization": `Bearer ${gh.token}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              message: `Upload media ${safeName} via Bluvi CMS`,
+              content: base64Content,
+              branch: gh.branch
+            })
+          });
 
-        if (!res.ok) {
-          const err = await res.json().catch(() => ({}));
-          throw new Error(err.message || `Upload failed (${res.status})`);
+          let res = await sendPut();
+          if (res.status === 409) {
+            await new Promise(r => setTimeout(r, 900));
+            res = await sendPut();
+          }
+
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.message || `Upload failed (${res.status})`);
+          }
+
+          const rawUrl = `https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/${gh.branch}/${uploadPath}`;
+          document.getElementById(targetInputId).value = rawUrl;
+          if (previewImgId) previewImg(targetInputId, previewImgId);
+          if (isVideo) {
+            document.getElementById("cfgHeroBgType").value = "video";
+            previewHeroVideo();
+          }
+          setBanner(`Uploaded "${file.name}"! Click 'Publish Live to GitHub' to apply it on the live website.`, "text-emerald-700");
+        } catch (err) {
+          setBanner(`Upload error: ${err.message}`, "text-red-600");
+        } finally {
+          fileInput.value = "";
         }
-
-        const rawUrl = `https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/${gh.branch}/${uploadPath}`;
-        document.getElementById(targetInputId).value = rawUrl;
-        if (previewImgId) previewImg(targetInputId, previewImgId);
-        if (isVideo) {
-          document.getElementById("cfgHeroBgType").value = "video";
-          previewHeroVideo();
-        }
-        setBanner(`Uploaded "${file.name}"! Click 'Publish Live to GitHub' to apply it on the live website.`, "text-emerald-700");
-      } catch (err) {
-        setBanner(`Upload error: ${err.message}`, "text-red-600");
-      } finally {
-        fileInput.value = "";
-      }
+      });
     }
 
     function switchTab(tabName, btnEl) {
@@ -1451,72 +1480,75 @@
       return btoa(binary);
     }
 
-    async function publishToGitHub() {
+    function publishToGitHub() {
       saveAllSections();
-      const gh = saveGhSettings(false);
-      const btn = document.getElementById("publishGithubBtn");
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Publishing...`;
-      setBanner("Syncing full website data to GitHub...", "text-sky-700");
+      return enqueueGitHubTask(async () => {
+        const gh = saveGhSettings(false);
+        const btn = document.getElementById("publishGithubBtn");
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Publishing...`;
+        setBanner("Syncing full website data to GitHub...", "text-sky-700");
 
-      const encodedPath = gh.path.split("/").map(encodeURIComponent).join("/");
-      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${encodedPath}`;
-      const headers = {
-        "Authorization": `Bearer ${gh.token}`,
-        "Accept": "application/vnd.github+json",
-        "Content-Type": "application/json"
-      };
-
-      const fetchLatestSha = async () => {
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch)}&_t=${Date.now()}`, {
-          headers,
-          cache: "no-store"
-        });
-        if (getRes.ok) {
-          return (await getRes.json()).sha;
-        }
-        if (getRes.status === 404) return undefined;
-        const err = await getRes.json().catch(() => ({}));
-        throw new Error(err.message || `GitHub read error (${getRes.status})`);
-      };
-
-      const pushFile = async (sha) => {
-        const payload = {
-          message: `Publish full website updates via Bluvi CMS`,
-          content: utf8ToBase64(buildDataJsOutput()),
-          branch: gh.branch
+        const encodedPath = gh.path.split("/").map(encodeURIComponent).join("/");
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${encodedPath}`;
+        const headers = {
+          "Authorization": `Bearer ${gh.token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
         };
-        if (sha) payload.sha = sha;
-        return fetch(apiUrl, {
-          method: "PUT",
-          headers,
-          cache: "no-store",
-          body: JSON.stringify(payload)
-        });
-      };
 
-      try {
-        let sha = await fetchLatestSha();
-        let putRes = await pushFile(sha);
+        const fetchLatestSha = async () => {
+          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch)}&_t=${Date.now()}`, {
+            headers,
+            cache: "no-store"
+          });
+          if (getRes.ok) {
+            return (await getRes.json()).sha;
+          }
+          if (getRes.status === 404) return undefined;
+          const err = await getRes.json().catch(() => ({}));
+          throw new Error(err.message || `GitHub read error (${getRes.status})`);
+        };
 
-        if (putRes.status === 409) {
-          sha = await fetchLatestSha();
-          putRes = await pushFile(sha);
+        const pushFile = async (sha) => {
+          const payload = {
+            message: `Publish full website updates via Bluvi CMS`,
+            content: utf8ToBase64(buildDataJsOutput()),
+            branch: gh.branch
+          };
+          if (sha) payload.sha = sha;
+          return fetch(apiUrl, {
+            method: "PUT",
+            headers,
+            cache: "no-store",
+            body: JSON.stringify(payload)
+          });
+        };
+
+        try {
+          let sha = await fetchLatestSha();
+          let putRes = await pushFile(sha);
+
+          if (putRes.status === 409) {
+            await new Promise(r => setTimeout(r, 800));
+            sha = await fetchLatestSha();
+            putRes = await pushFile(sha);
+          }
+
+          if (!putRes.ok) {
+            const err = await putRes.json().catch(() => ({}));
+            throw new Error(err.message || `GitHub write error (${putRes.status})`);
+          }
+
+          setBanner("Published to GitHub! Live site on Vercel will update automatically in ~30 seconds.", "text-emerald-700");
+        } catch (err) {
+          setBanner(`Publish error: ${err.message}`, "text-red-600");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
         }
-
-        if (!putRes.ok) {
-          const err = await putRes.json().catch(() => ({}));
-          throw new Error(err.message || `GitHub write error (${putRes.status})`);
-        }
-
-        setBanner("Published to GitHub! Live site on Vercel will update automatically in ~30 seconds.", "text-emerald-700");
-      } catch (err) {
-        setBanner(`Publish error: ${err.message}`, "text-red-600");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = origHtml;
-      }
+      });
     }
 
     function resetDefaults() {
