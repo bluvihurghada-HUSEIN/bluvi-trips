@@ -173,25 +173,25 @@ const UI_TEXT = {
 
 const DEFAULT_TRIPS_DATA = [
   {
-    "id": "speed-orange-bay SAQR",
+    "id": "speed-white-island",
     "category": "speedboats",
-    "badge": "VIP Speedboat #1",
-    "title": "SAQR Private Speedboat to Orange Bay Island (3 Hours)",
-    "titleDe": "SAQRPrivates Schnellboot zur Orange Bay Insel (3 Stunden)",
+    "badge": "Trending Sandbar",
+    "title": "VIP Speedboat: White Island & Abu Minqar Sandbar (3 Hours)",
+    "titleDe": "VIP-Schnellboot: White Island & Abu Minqar Sandbank (3 Stunden)",
     "duration": "3 Hours",
     "durationDe": "3 Hours",
-    "location": "Hurghada Marina",
-    "pricePerPerson": 180,
+    "location": "Hurghada",
+    "pricePerPerson": 5000,
     "currency": "€",
     "unitLabel": "speedboat (up to 6 guests)",
     "unitLabelDe": "Schnellboot (bis zu 6 Gäste)",
     "isPrivateBoat": true,
     "maxGuests": 6,
-    "image": "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=1200&q=80",
-    "shortDesc": "Beat the big tour boats! Reach Orange Bay Island in just 15 minutes on your own private high-speed boat with captain, chilled drinks, fruit platter, and snorkeling gear.",
-    "shortDescDe": "Beat the big tour boats! Reach Orange Bay Island in just 15 minutes on your own private high-speed boat with captain, chilled drinks, fruit platter, and snorkeling gear.",
-    "fullDesc": "Beat the big tour boats! Reach Orange Bay Island in just 15 minutes on your own private high-speed boat with captain, chilled drinks, fruit platter, and snorkeling gear.",
-    "fullDescDe": "Beat the big tour boats! Reach Orange Bay Island in just 15 minutes on your own private high-speed boat with captain, chilled drinks, fruit platter, and snorkeling gear.",
+    "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    "shortDesc": "Walk on dazzling white sandbanks surrounded by crystal-clear Maldives-blue lagoons! Anchor your private speedboat right at White Island & Abu Minqar for swimming and photos.",
+    "shortDescDe": "Walk on dazzling white sandbanks surrounded by crystal-clear Maldives-blue lagoons! Anchor your private speedboat right at White Island & Abu Minqar for swimming and photos.",
+    "fullDesc": "Walk on dazzling white sandbanks surrounded by crystal-clear Maldives-blue lagoons! Anchor your private speedboat right at White Island & Abu Minqar for swimming and photos.",
+    "fullDescDe": "Walk on dazzling white sandbanks surrounded by crystal-clear Maldives-blue lagoons! Anchor your private speedboat right at White Island & Abu Minqar for swimming and photos.",
     "highlights": [
       "Private hotel pickup & drop-off in Hurghada",
       "Experienced local crew & full safety support"
@@ -202,42 +202,6 @@ const DEFAULT_TRIPS_DATA = [
     ],
     "requirements": [
       "Free cancellation up to 24 hours before departure"
-    ]
-  },
-  {
-    "id": "speed-white-island",
-    "category": "speedboats",
-    "badge": "Trending Sandbar",
-    "title": "VIP Speedboat: White Island & Abu Minqar Sandbar (3 Hours)",
-    "titleDe": "VIP-Schnellboot: White Island & Abu Minqar Sandbank (3 Stunden)",
-    "duration": "3 Hours",
-    "durationDe": "3 Stunden",
-    "location": "Hurghada",
-    "pricePerPerson": 190,
-    "currency": "€",
-    "unitLabel": "speedboat (up to 6 guests)",
-    "unitLabelDe": "Schnellboot (bis zu 6 Gäste)",
-    "isPrivateBoat": true,
-    "maxGuests": 6,
-    "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-    "shortDesc": "Walk on dazzling white sandbanks surrounded by crystal-clear Maldives-blue lagoons! Anchor your private speedboat right at White Island & Abu Minqar for swimming and photos.",
-    "shortDescDe": "Spazieren Sie über strahlend weiße Sandbänke inmitten kristallklarer Lagunen! Ankern Sie mit Ihrem privaten Schnellboot direkt an White Island & Abu Minqar zum Schwimmen und Fotografieren.",
-    "fullDesc": "Discover Hurghada's famous White Island and Abu Minqar sandbars on a private 3-hour speedboat charter. Anchor in knee-deep turquoise lagoons, walk along powder-white sandbanks in the middle of the Red Sea, and snorkel vibrant shallow coral gardens in complete privacy.",
-    "fullDescDe": "Entdecken Sie Hurghadas berühmte White Island und die Sandbänke von Abu Minqar bei einer 3-stündigen privaten Schnellboot-Tour. Ankern Sie in türkisfarbenen Lagunen und schnorcheln Sie an unberührten Korallengärten in völliger Privatsphäre.",
-    "highlights": [
-      "Visit Hurghada's famous White Island & Abu Minqar white sandbars",
-      "Crystal-clear shallow turquoise lagoons ideal for photos & swimming",
-      "Private coral reef snorkeling stop included",
-      "Chilled refreshments, fresh fruit & Bluetooth music onboard"
-    ],
-    "included": [
-      "Private Speedboat & Captain (3 Hours)",
-      "Snorkeling Equipment for All Guests",
-      "Chilled Soft Drinks, Water & Fresh Fruit",
-      "Hurghada Hotel Transfers"
-    ],
-    "requirements": [
-      "Maximum capacity: 6 guests per speedboat"
     ]
   },
   {
